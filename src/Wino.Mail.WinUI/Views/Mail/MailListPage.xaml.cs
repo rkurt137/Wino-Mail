@@ -61,8 +61,12 @@ public sealed partial class MailListPage : MailListPageAbstract,
     IHostedPopoutSource,
     IWinoFrameProvider,
     IInnerNavigationHost,
-    IMailTitleBarSearchHost
+    IMailTitleBarSearchHost,
+    IEmbeddedSearchBoxHost
 {
+    Border IEmbeddedSearchBoxHost.SearchBoxSlotHost => SearchBoxSlot;
+    Border IEmbeddedSearchBoxHost.SynchronizationButtonSlotHost => SynchronizationButtonSlot;
+
     /// <summary>
     /// In a narrow window the reading pane covers the list, so going back means closing the
     /// reader rather than leaving the page.

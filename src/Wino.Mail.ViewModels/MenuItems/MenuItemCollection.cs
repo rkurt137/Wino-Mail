@@ -12,7 +12,7 @@ public class MenuItemCollection : ObservableRangeCollection<IMenuItem>
 {
     // Which types to remove from the list when folders are changing due to selection of new account.
     // We don't clear the whole list since we want to keep the New Mail button and account menu items.
-    private readonly Type[] _preservingTypesForFolderArea = [typeof(AccountMenuItem), typeof(NewMailMenuItem), typeof(MergedAccountMenuItem), typeof(AccountGroupMenuItem)];
+    private readonly Type[] _preservingTypesForFolderArea = [typeof(AccountMenuItem), typeof(NewMailMenuItem), typeof(MergedAccountMenuItem), typeof(AccountGroupMenuItem), typeof(ShellSectionHeaderMenuItem)];
     /// <summary>The root items with the entries of every account group in their place.</summary>
     public List<IMenuItem> GetAccountAreaItems()
         => this.SelectMany(static item => item is AccountGroupMenuItem group ? group.SubMenuItems.ToArray() : new[] { item }).ToList();
@@ -189,7 +189,7 @@ public class MenuItemCollection : ObservableRangeCollection<IMenuItem>
         }
 
         ClearFolderAreaMenuItems();
-        Add(new SeperatorItem());
+        Add(new FolderAreaSeperatorItem());
         AddRange(newFolders);
     }
 

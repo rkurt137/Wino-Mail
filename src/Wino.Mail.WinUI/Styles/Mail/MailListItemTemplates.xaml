@@ -139,10 +139,21 @@
         </Grid>
     </DataTemplate>
 
+    <!--  Windows 10 Mail's unread marker: an accent bar down the row's left edge.  -->
+    <DataTemplate x:Key="Win10UnreadBarTemplate" x:DataType="viewModelData:MailItemViewModel">
+        <Rectangle
+            Width="{StaticResource Win10UnreadBarWidth}"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Stretch"
+            Fill="{ThemeResource Win10UnreadBarBrush}"
+            IsHitTestVisible="False"
+            Visibility="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolToVisibilityConverter(IsRead), Mode=OneWay}" />
+    </DataTemplate>
+
     <DataTemplate x:Key="CompactSingleMailItemTemplate" x:DataType="viewModelData:MailItemViewModel">
         <Grid
             MinHeight="48"
-            Padding="0,4,12,4"
+            Padding="{StaticResource Win10CompactRowPadding}"
             x:DefaultBindMode="OneWay"
             Background="Transparent">
             <Grid VerticalAlignment="Center">
@@ -173,11 +184,13 @@
                         Text="{x:Bind winuiHelpers:XamlHelpers.GetDraftTagText(), Mode=OneTime}" />
                     <Grid x:Name="OwnSenderHost" Grid.Column="2">
                         <TextBlock
+                            FontSize="{StaticResource Win10SenderFontSize}"
                             FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetMailItemSenderFontWeightByReadState(IsRead), Mode=OneWay}"
                             Text="{x:Bind winuiHelpers:XamlHelpers.GetSenderDisplayName(FromName, FromAddress), Mode=OneWay}"
                             TextTrimming="CharacterEllipsis"
                             Visibility="{x:Bind winuiHelpers:XamlHelpers.StringToVisibilityConverter(FromName), Mode=OneWay}" />
                         <TextBlock
+                            FontSize="{StaticResource Win10SenderFontSize}"
                             FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetMailItemSenderFontWeightByReadState(IsRead), Mode=OneWay}"
                             Text="{x:Bind FromAddress, Mode=OneWay}"
                             TextTrimming="CharacterEllipsis"
@@ -186,6 +199,7 @@
                     <TextBlock
                         x:Name="ThreadSenderText"
                         Grid.Column="2"
+                        FontSize="{StaticResource Win10SenderFontSize}"
                         FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetMailItemSenderFontWeightByReadState(IsRead), Mode=OneWay}"
                         Loaded="ThreadSenderTextLoaded"
                         TextTrimming="CharacterEllipsis"
@@ -298,7 +312,7 @@
                             VerticalAlignment="Center"
                             Fill="{ThemeResource WinoAccentIndicatorBrush}"
                             IsHitTestVisible="False"
-                            Visibility="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolToVisibilityConverter(IsRead), Mode=OneWay}" />
+                            Visibility="Collapsed" />
                     </StackPanel>
                 </Grid>
             </Grid>
@@ -308,7 +322,7 @@
     <DataTemplate x:Key="MediumSingleMailItemTemplate" x:DataType="viewModelData:MailItemViewModel">
         <Grid
             MinHeight="68"
-            Padding="0,6,12,6"
+            Padding="{StaticResource Win10MediumRowPadding}"
             x:DefaultBindMode="OneWay"
             Background="Transparent">
 
@@ -344,11 +358,13 @@
                         Text="{x:Bind winuiHelpers:XamlHelpers.GetDraftTagText(), Mode=OneTime}" />
                     <Grid x:Name="OwnSenderHost" Grid.Column="2">
                         <TextBlock
+                            FontSize="{StaticResource Win10SenderFontSize}"
                             FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetMailItemSenderFontWeightByReadState(IsRead), Mode=OneWay}"
                             Text="{x:Bind winuiHelpers:XamlHelpers.GetSenderDisplayName(FromName, FromAddress), Mode=OneWay}"
                             TextTrimming="CharacterEllipsis"
                             Visibility="{x:Bind winuiHelpers:XamlHelpers.StringToVisibilityConverter(FromName), Mode=OneWay}" />
                         <TextBlock
+                            FontSize="{StaticResource Win10SenderFontSize}"
                             FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetMailItemSenderFontWeightByReadState(IsRead), Mode=OneWay}"
                             Text="{x:Bind FromAddress, Mode=OneWay}"
                             TextTrimming="CharacterEllipsis"
@@ -357,6 +373,7 @@
                     <TextBlock
                         x:Name="ThreadSenderText"
                         Grid.Column="2"
+                        FontSize="{StaticResource Win10SenderFontSize}"
                         FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetMailItemSenderFontWeightByReadState(IsRead), Mode=OneWay}"
                         Loaded="ThreadSenderTextLoaded"
                         TextTrimming="CharacterEllipsis"
@@ -456,14 +473,14 @@
                             VerticalAlignment="Center"
                             Fill="{ThemeResource WinoAccentIndicatorBrush}"
                             IsHitTestVisible="False"
-                            Visibility="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolToVisibilityConverter(IsRead), Mode=OneWay}" />
+                            Visibility="Collapsed" />
                     </StackPanel>
                 </Grid>
                 <TextBlock
                     Grid.Row="2"
+                    FontSize="{StaticResource Win10PreviewFontSize}"
+                    Foreground="{ThemeResource Win10SecondaryTextBrush}"
                     MaxLines="1"
-                    Opacity="0.7"
-                    Style="{StaticResource CaptionTextBlockStyle}"
                     Text="{x:Bind PreviewText, Mode=OneWay}"
                     TextTrimming="CharacterEllipsis"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.GetMailItemPreviewTextVisibility(PreviewText), Mode=OneWay}" />
@@ -489,7 +506,7 @@
     <DataTemplate x:Key="SpaciousSingleMailItemTemplate" x:DataType="viewModelData:MailItemViewModel">
         <Grid
             MinHeight="88"
-            Padding="0,12,12,12"
+            Padding="{StaticResource Win10SpaciousRowPadding}"
             x:DefaultBindMode="OneWay"
             Background="Transparent">
 
@@ -528,11 +545,13 @@
                             Text="{x:Bind winuiHelpers:XamlHelpers.GetDraftTagText(), Mode=OneTime}" />
                         <Grid x:Name="OwnSenderHost" Grid.Column="2">
                             <TextBlock
+                                FontSize="{StaticResource Win10SenderFontSize}"
                                 FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetMailItemSenderFontWeightByReadState(IsRead), Mode=OneWay}"
                                 Text="{x:Bind winuiHelpers:XamlHelpers.GetSenderDisplayName(FromName, FromAddress), Mode=OneWay}"
                                 TextTrimming="CharacterEllipsis"
                                 Visibility="{x:Bind winuiHelpers:XamlHelpers.StringToVisibilityConverter(FromName), Mode=OneWay}" />
                             <TextBlock
+                                FontSize="{StaticResource Win10SenderFontSize}"
                                 FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetMailItemSenderFontWeightByReadState(IsRead), Mode=OneWay}"
                                 Text="{x:Bind FromAddress, Mode=OneWay}"
                                 TextTrimming="CharacterEllipsis"
@@ -541,6 +560,7 @@
                         <TextBlock
                             x:Name="ThreadSenderText"
                             Grid.Column="2"
+                            FontSize="{StaticResource Win10SenderFontSize}"
                             FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetMailItemSenderFontWeightByReadState(IsRead), Mode=OneWay}"
                             Loaded="ThreadSenderTextLoaded"
                             TextTrimming="CharacterEllipsis"
@@ -645,15 +665,16 @@
                             VerticalAlignment="Center"
                             Fill="{ThemeResource WinoAccentIndicatorBrush}"
                             IsHitTestVisible="False"
-                            Visibility="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolToVisibilityConverter(IsRead), Mode=OneWay}" />
+                            Visibility="Collapsed" />
                     </StackPanel>
                 </Grid>
 
                 <TextBlock
                     Grid.Row="2"
                     Margin="0,2,0,0"
+                    FontSize="{StaticResource Win10PreviewFontSize}"
+                    Foreground="{ThemeResource Win10SecondaryTextBrush}"
                     MaxLines="1"
-                    Opacity="0.7"
                     Text="{x:Bind PreviewText, Mode=OneWay}"
                     TextTrimming="CharacterEllipsis"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.GetMailItemPreviewTextVisibility(PreviewText), Mode=OneWay}" />

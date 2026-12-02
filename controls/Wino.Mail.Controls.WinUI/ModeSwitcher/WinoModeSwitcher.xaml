@@ -9,25 +9,20 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.ThemeDictionaries>
+                <!--  The shell pane is always dark-themed on the accent color, so Dark is the Windows 10 Mail look: flat white icons and a white wash.  -->
                 <ResourceDictionary x:Key="Default">
-                    <StaticResource x:Key="WinoModeSwitcherCardBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
-                    <StaticResource x:Key="WinoModeSwitcherCardBorderBrush" ResourceKey="CardStrokeColorDefaultBrush" />
-                    <StaticResource x:Key="WinoModeSwitcherDividerBrush" ResourceKey="DividerStrokeColorDefaultBrush" />
-                    <SolidColorBrush
-                        x:Key="WinoModeSwitcherThumbBackgroundBrush"
-                        Opacity="0.18"
-                        Color="{ThemeResource SystemAccentColor}" />
-                    <SolidColorBrush
-                        x:Key="WinoModeSwitcherThumbBorderBrush"
-                        Opacity="0.32"
-                        Color="{ThemeResource SystemAccentColor}" />
-                    <StaticResource x:Key="WinoModeSwitcherItemForegroundBrush" ResourceKey="TextFillColorSecondaryBrush" />
-                    <StaticResource x:Key="WinoModeSwitcherItemForegroundPointerOverBrush" ResourceKey="TextFillColorPrimaryBrush" />
-                    <StaticResource x:Key="WinoModeSwitcherItemForegroundPressedBrush" ResourceKey="TextFillColorTertiaryBrush" />
-                    <StaticResource x:Key="WinoModeSwitcherItemForegroundDisabledBrush" ResourceKey="TextFillColorDisabledBrush" />
-                    <StaticResource x:Key="WinoModeSwitcherItemForegroundSelectedBrush" ResourceKey="AccentTextFillColorPrimaryBrush" />
-                    <StaticResource x:Key="WinoModeSwitcherItemBackgroundPointerOverBrush" ResourceKey="SubtleFillColorSecondaryBrush" />
-                    <StaticResource x:Key="WinoModeSwitcherItemBackgroundPressedBrush" ResourceKey="SubtleFillColorTertiaryBrush" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherCardBackgroundBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherCardBorderBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherDividerBrush" Color="#33FFFFFF" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherThumbBackgroundBrush" Color="#33FFFFFF" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherThumbBorderBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherItemForegroundBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherItemForegroundPointerOverBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherItemForegroundPressedBrush" Color="#CCFFFFFF" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherItemForegroundDisabledBrush" Color="#80FFFFFF" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherItemForegroundSelectedBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherItemBackgroundPointerOverBrush" Color="#1AFFFFFF" />
+                    <SolidColorBrush x:Key="WinoModeSwitcherItemBackgroundPressedBrush" Color="#26FFFFFF" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Light">
                     <StaticResource x:Key="WinoModeSwitcherCardBackgroundBrush" ResourceKey="CardBackgroundFillColorDefaultBrush" />
@@ -79,7 +74,7 @@
                 <Setter Property="VerticalContentAlignment" Value="Center" />
                 <Setter Property="Background" Value="Transparent" />
                 <Setter Property="Foreground" Value="{ThemeResource WinoModeSwitcherItemForegroundBrush}" />
-                <Setter Property="CornerRadius" Value="6" />
+                <Setter Property="CornerRadius" Value="0" />
                 <Setter Property="UseSystemFocusVisuals" Value="True" />
                 <Setter Property="FocusVisualMargin" Value="-2" />
                 <Setter Property="Template">
@@ -155,20 +150,11 @@
         -->
         <Border
             x:Name="Card"
-            Margin="8,6,8,10"
-            Padding="5"
             Background="{ThemeResource WinoModeSwitcherCardBackgroundBrush}"
             BorderBrush="{ThemeResource WinoModeSwitcherCardBorderBrush}"
-            BorderThickness="1"
-            CornerRadius="9">
-            <Border.Shadow>
-                <ThemeShadow />
-            </Border.Shadow>
-            <Grid
-                x:Name="ItemsPanel"
-                ColumnSpacing="2"
-                KeyDown="ItemsPanelKeyDown"
-                RowSpacing="2">
+            BorderThickness="0"
+            CornerRadius="0">
+            <Grid x:Name="ItemsPanel" KeyDown="ItemsPanelKeyDown">
                 <!--
                     The thumb is laid out at the panel origin and only ever moved by its
                     Translation, so XAML layout and the spring never fight over its place.
@@ -182,14 +168,10 @@
                     VerticalAlignment="Top"
                     Background="{ThemeResource WinoModeSwitcherThumbBackgroundBrush}"
                     BorderBrush="{ThemeResource WinoModeSwitcherThumbBorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="6"
+                    BorderThickness="0"
+                    CornerRadius="0"
                     IsHitTestVisible="False"
-                    Opacity="0">
-                    <Border.Shadow>
-                        <ThemeShadow />
-                    </Border.Shadow>
-                </Border>
+                    Opacity="0" />
 
                 <Rectangle
                     x:Name="Divider"

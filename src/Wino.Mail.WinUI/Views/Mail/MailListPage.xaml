@@ -373,7 +373,16 @@
                         Grid.Column="1"
                         Content="{x:Bind SourceItem}"
                         ContentTemplate="{StaticResource CompactSingleMailItemTemplate}"
-                        DataContext="{x:Bind SourceItem}" />
+                        DataContext="{x:Bind SourceItem}"
+                        FontSize="{StaticResource Win10RowBaseFontSize}" />
+                    <ContentPresenter
+                        Grid.ColumnSpan="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch"
+                        Content="{x:Bind SourceItem}"
+                        ContentTemplate="{StaticResource Win10UnreadBarTemplate}"
+                        DataContext="{x:Bind SourceItem}"
+                        IsHitTestVisible="False" />
                 </Grid>
             </DataTemplate>
 
@@ -402,7 +411,16 @@
                         Grid.Column="1"
                         Content="{x:Bind SourceItem}"
                         ContentTemplate="{StaticResource MediumSingleMailItemTemplate}"
-                        DataContext="{x:Bind SourceItem}" />
+                        DataContext="{x:Bind SourceItem}"
+                        FontSize="{StaticResource Win10RowBaseFontSize}" />
+                    <ContentPresenter
+                        Grid.ColumnSpan="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch"
+                        Content="{x:Bind SourceItem}"
+                        ContentTemplate="{StaticResource Win10UnreadBarTemplate}"
+                        DataContext="{x:Bind SourceItem}"
+                        IsHitTestVisible="False" />
                 </Grid>
             </DataTemplate>
 
@@ -431,7 +449,16 @@
                         Grid.Column="1"
                         Content="{x:Bind SourceItem}"
                         ContentTemplate="{StaticResource SpaciousSingleMailItemTemplate}"
-                        DataContext="{x:Bind SourceItem}" />
+                        DataContext="{x:Bind SourceItem}"
+                        FontSize="{StaticResource Win10RowBaseFontSize}" />
+                    <ContentPresenter
+                        Grid.ColumnSpan="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch"
+                        Content="{x:Bind SourceItem}"
+                        ContentTemplate="{StaticResource Win10UnreadBarTemplate}"
+                        DataContext="{x:Bind SourceItem}"
+                        IsHitTestVisible="False" />
                 </Grid>
             </DataTemplate>
 
@@ -459,7 +486,8 @@
                         winuiHelpers:MailRowSender.Override="{x:Bind winuiHelpers:XamlHelpers.GetThreadHeadSender(LeafItems, SourceItem), Mode=OneWay}"
                         Content="{x:Bind SourceItem}"
                         ContentTemplate="{StaticResource CompactSingleMailItemTemplate}"
-                        DataContext="{x:Bind SourceItem}" />
+                        DataContext="{x:Bind SourceItem}"
+                        FontSize="{StaticResource Win10RowBaseFontSize}" />
                 </Grid>
             </DataTemplate>
 
@@ -487,7 +515,8 @@
                         winuiHelpers:MailRowSender.Override="{x:Bind winuiHelpers:XamlHelpers.GetThreadHeadSender(LeafItems, SourceItem), Mode=OneWay}"
                         Content="{x:Bind SourceItem}"
                         ContentTemplate="{StaticResource MediumSingleMailItemTemplate}"
-                        DataContext="{x:Bind SourceItem}" />
+                        DataContext="{x:Bind SourceItem}"
+                        FontSize="{StaticResource Win10RowBaseFontSize}" />
                 </Grid>
             </DataTemplate>
 
@@ -515,7 +544,8 @@
                         winuiHelpers:MailRowSender.Override="{x:Bind winuiHelpers:XamlHelpers.GetThreadHeadSender(LeafItems, SourceItem), Mode=OneWay}"
                         Content="{x:Bind SourceItem}"
                         ContentTemplate="{StaticResource SpaciousSingleMailItemTemplate}"
-                        DataContext="{x:Bind SourceItem}" />
+                        DataContext="{x:Bind SourceItem}"
+                        FontSize="{StaticResource Win10RowBaseFontSize}" />
                 </Grid>
             </DataTemplate>
 
@@ -548,7 +578,8 @@
                         <ContentPresenter
                             Content="{x:Bind SourceItem}"
                             ContentTemplate="{StaticResource CompactSingleMailItemTemplate}"
-                            DataContext="{x:Bind SourceItem}" />
+                            DataContext="{x:Bind SourceItem}"
+                            FontSize="{StaticResource Win10RowBaseFontSize}" />
                         <coreControls:CalendarMailItemDisplayInformationControl Margin="0,-4,12,4" MailItem="{x:Bind winuiHelpers:XamlHelpers.GetRowMailItem(SourceItem), Mode=OneTime}" />
                     </StackPanel>
                 </Grid>
@@ -579,7 +610,8 @@
                         <ContentPresenter
                             Content="{x:Bind SourceItem}"
                             ContentTemplate="{StaticResource MediumSingleMailItemTemplate}"
-                            DataContext="{x:Bind SourceItem}" />
+                            DataContext="{x:Bind SourceItem}"
+                            FontSize="{StaticResource Win10RowBaseFontSize}" />
                         <coreControls:CalendarMailItemDisplayInformationControl Margin="0,-4,12,8" MailItem="{x:Bind winuiHelpers:XamlHelpers.GetRowMailItem(SourceItem), Mode=OneTime}" />
                     </StackPanel>
                 </Grid>
@@ -610,7 +642,8 @@
                         <ContentPresenter
                             Content="{x:Bind SourceItem}"
                             ContentTemplate="{StaticResource SpaciousSingleMailItemTemplate}"
-                            DataContext="{x:Bind SourceItem}" />
+                            DataContext="{x:Bind SourceItem}"
+                            FontSize="{StaticResource Win10RowBaseFontSize}" />
                         <coreControls:CalendarMailItemDisplayInformationControl Margin="0,-8,12,12" MailItem="{x:Bind winuiHelpers:XamlHelpers.GetRowMailItem(SourceItem), Mode=OneTime}" />
                     </StackPanel>
                 </Grid>
@@ -636,14 +669,15 @@
                     winuiHelpers:Accessibility.ContainerName="{x:Bind winuiHelpers:XamlHelpers.GetMailGroupDateString(Key)}"
                     AllowFocusOnInteraction="False"
                     AutomationProperties.Name="{x:Bind winuiHelpers:XamlHelpers.GetMailGroupDateString(Key)}"
-                    Background="{ThemeResource MailListHeaderBackgroundColor}"
-                    CornerRadius="6">
+                    Background="Transparent"
+                    BorderBrush="{ThemeResource Win10DividerBrush}"
+                    BorderThickness="0,0,0,1">
                     <TextBlock
                         Padding="{x:Bind winuiHelpers:XamlHelpers.GetMailGroupHeaderPadding(), Mode=OneTime}"
                         VerticalAlignment="Center"
                         AllowFocusOnInteraction="False"
-                        FontWeight="SemiBold"
-                        Style="{StaticResource CaptionTextBlockStyle}"
+                        FontSize="{StaticResource Win10GroupHeaderFontSize}"
+                        Foreground="{ThemeResource Win10SecondaryTextBrush}"
                         Text="{x:Bind winuiHelpers:XamlHelpers.GetMailGroupDateString(Key)}" />
                 </Grid>
             </DataTemplate>
@@ -693,7 +727,7 @@
             Modifiers="Control" />
     </Page.KeyboardAccelerators>
 
-    <Grid x:Name="RootGrid" Padding="0,2,0,0">
+    <Grid x:Name="RootGrid">
         <Grid.ColumnDefinitions>
             <ColumnDefinition x:Name="MailListColumn" Width="{x:Bind winuiHelpers:XamlHelpers.DoubleToGridLength(ViewModel.MailListLength), Mode=OneWay}" />
             <ColumnDefinition x:Name="RendererColumn" Width="*" />
@@ -703,17 +737,10 @@
         <Border
             x:Name="MailListContainer"
             Grid.Column="0"
-            Margin="6,2"
-            Padding="5,5,5,0"
             HorizontalAlignment="Stretch"
-            Background="{ThemeResource WinoContentZoneBackgroud}"
-            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
-            CornerRadius="8"
-            Translation="0,0,20">
-            <Border.Shadow>
-                <ThemeShadow />
-            </Border.Shadow>
+            Background="{ThemeResource Win10ContentBackgroundBrush}"
+            BorderBrush="{ThemeResource Win10DividerBrush}"
+            BorderThickness="{StaticResource Win10DividerRightThickness}">
             <Grid x:Name="MailListGrid">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -721,25 +748,58 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <!--  Action bar  -->
-                <Grid
-                    x:Name="ActionBarGrid"
-                    Margin="0,0,0,5"
-                    x:Load="{x:Bind ViewModel.PreferencesService.IsMailListActionBarEnabled}"
-                    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
-                    CornerRadius="8">
-                    <coreControls:OperationCommandBar
-                        HorizontalAlignment="Left"
-                        DefaultLabelPosition="Collapsed"
-                        IsAIActionsPaneToggleVisible="False"
-                        IsEnabled="{x:Bind winuiHelpers:XamlHelpers.CountToBooleanConverter(ViewModel.SelectedItemsCount), Mode=OneWay}"
-                        ItemInvokedCommand="{x:Bind ViewModel.ExecuteTopBarActionCommand}"
-                        MenuItems="{x:Bind ViewModel.ActionItems, Mode=OneWay}"
-                        OverflowButtonVisibility="Auto" />
-                </Grid>
+                <StackPanel>
+                    <!--  The shell moves its search box and synchronization button here while this page is the active search host.  -->
+                    <Grid Padding="{StaticResource Win10ListHeaderPadding}" ColumnSpacing="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="SearchBoxSlot" VerticalAlignment="Center" />
+                        <Border
+                            x:Name="SynchronizationButtonSlot"
+                            Grid.Column="1"
+                            VerticalAlignment="Center" />
+                        <!--  Windows 10 Mail keeps selection mode beside Sync.  -->
+                        <ToggleButton
+                            x:Name="SelectionModeToggle"
+                            Grid.Column="2"
+                            Width="36"
+                            Height="36"
+                            AutomationProperties.AutomationId="SelectionModeToggle"
+                            AutomationProperties.Name="{x:Bind domain:Translator.Buttons_Multiselect}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Checked="MultiSelectChecked"
+                            IsChecked="{x:Bind ViewModel.IsMultiSelectionModeEnabled, Mode=TwoWay}"
+                            ToolTipService.ToolTip="{x:Bind domain:Translator.Buttons_Multiselect}"
+                            Unchecked="MultiSelectUnchecked">
+                            <FontIcon
+                                FontFamily="{StaticResource Win10IconFontFamily}"
+                                FontSize="16"
+                                Glyph="&#xE762;" />
+                        </ToggleButton>
+                    </Grid>
+
+                    <!--  Action bar  -->
+                    <Grid
+                        x:Name="ActionBarGrid"
+                        Margin="0,0,0,5"
+                        x:Load="{x:Bind ViewModel.PreferencesService.IsMailListActionBarEnabled}">
+                        <coreControls:OperationCommandBar
+                            HorizontalAlignment="Left"
+                            DefaultLabelPosition="Collapsed"
+                            IsAIActionsPaneToggleVisible="False"
+                            IsEnabled="{x:Bind winuiHelpers:XamlHelpers.CountToBooleanConverter(ViewModel.SelectedItemsCount), Mode=OneWay}"
+                            ItemInvokedCommand="{x:Bind ViewModel.ExecuteTopBarActionCommand}"
+                            MenuItems="{x:Bind ViewModel.ActionItems, Mode=OneWay}"
+                            OverflowButtonVisibility="Auto" />
+                    </Grid>
+                </StackPanel>
 
                 <!--  Pivot + Sync + Multi Select  -->
-                <Grid Grid.Row="1" Padding="0,0,0,6">
+                <Grid Grid.Row="1" Padding="{StaticResource Win10ListTabsPadding}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
@@ -763,7 +823,8 @@
                         AutomationProperties.Name="{x:Bind domain:Translator.Accessibility_SelectAllMessages}"
                         Canvas.ZIndex="100"
                         Checked="SelectAllCheckboxChecked"
-                        Unchecked="SelectAllCheckboxUnchecked" />
+                        Unchecked="SelectAllCheckboxUnchecked"
+                        Visibility="{x:Bind ViewModel.IsMultiSelectionModeEnabled, Mode=OneWay}" />
 
 
                     <!--  Folders  -->
@@ -815,20 +876,6 @@
                             Visibility="{x:Bind ViewModel.IsEmptyFolderButtonVisible, Mode=OneWay}">
                             <coreControls:WinoFontIcon FontSize="18" Icon="EmptyFolder" />
                         </Button>
-                        <ToggleButton
-                            x:Name="SelectionModeToggle"
-                            Width="36"
-                            Height="36"
-                            AutomationProperties.AutomationId="SelectionModeToggle"
-                            AutomationProperties.Name="{x:Bind domain:Translator.Buttons_Multiselect}"
-                            Background="Transparent"
-                            BorderThickness="0"
-                            Checked="MultiSelectChecked"
-                            IsChecked="{x:Bind ViewModel.IsMultiSelectionModeEnabled, Mode=TwoWay}"
-                            ToolTipService.ToolTip="{x:Bind domain:Translator.Buttons_Multiselect}"
-                            Unchecked="MultiSelectUnchecked">
-                            <coreControls:WinoFontIcon FontSize="16" Icon="MultiSelect" />
-                        </ToggleButton>
                         <DropDownButton
                             Height="36"
                             AutomationProperties.Name="{x:Bind domain:Translator.Accessibility_FilterMessages}"
@@ -1196,7 +1243,7 @@
         <Grid
             x:Name="RenderingGrid"
             Grid.Column="1"
-            Margin="0,3,8,4">
+            Background="{ThemeResource Win10ContentBackgroundBrush}">
             <!--  Mail Rendering Frame  -->
             <Frame x:Name="RenderingFrame" IsNavigationStackEnabled="False" />
 
@@ -1206,23 +1253,21 @@
                 after an async entitlement refresh) can't undo the state.
             -->
             <Grid x:Name="NoMailSelectedPanel">
+                <!--  Windows 10 Mail fills the empty reading pane with the background picture.  -->
+                <Image
+                    AutomationProperties.AccessibilityView="Raw"
+                    Source="{x:Bind winuiHelpers:XamlHelpers.GetWin10BackgroundPicture()}"
+                    Stretch="UniformToFill" />
+
                 <StackPanel
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Spacing="6"
-                    Visibility="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolToVisibilityConverter(ViewModel.ThemeService.IsCustomTheme)}">
-
-                    <controlsIllustrations:WinoNoMailSelectedIllustration Width="140" HorizontalAlignment="Center" />
-
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        Opacity="0.5"
-                        Style="{StaticResource SubheaderTextBlockStyle}"
-                        Text="{x:Bind ViewModel.SelectedMessageText, Mode=OneWay}" />
+                    Spacing="6">
 
                     <StackPanel
-                        Width="244"
-                        Margin="0,12,0,0"
+                        Width="260"
+                        Padding="8"
+                        Background="{ThemeResource Win10ContentBackgroundBrush}"
                         Spacing="2"
                         Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(ViewModel.SelectedItemsCount), Mode=OneWay}">
                         <HyperlinkButton

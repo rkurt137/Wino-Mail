@@ -226,9 +226,9 @@
 
     <Grid
         AllowDrop="True"
+        Background="{ThemeResource Win10ContentBackgroundBrush}"
         DragLeave="OnComposeGridDragLeave"
-        DragOver="OnComposeGridDragOver"
-        RowSpacing="7">
+        DragOver="OnComposeGridDragOver">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -252,12 +252,7 @@
             </muxc:InfoBar.ActionButton>
         </muxc:InfoBar>
 
-        <Border
-            Grid.Row="1"
-            Background="{ThemeResource WinoContentZoneBackgroud}"
-            BorderBrush="{StaticResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
-            CornerRadius="7">
+        <Border Grid.Row="1" Background="{ThemeResource Win10ContentBackgroundBrush}">
             <Grid>
                 <Grid.Resources>
                     <SolidColorBrush x:Key="AutoSuggestBoxBorderThemeBrush">Transparent</SolidColorBrush>
@@ -344,7 +339,7 @@
                                 Click="PopOutButton_Click"
                                 LabelPosition="Collapsed"
                                 ToolTipService.ToolTip="{x:Bind domain:Translator.Buttons_PopOut}"
-                                Visibility="{x:Bind GetPopOutButtonVisibility(), Mode=OneTime}">
+                                Visibility="Collapsed">
                                 <AppBarButton.Icon>
                                     <coreControls:WinoFontIcon Icon="OpenInNewWindow" />
                                 </AppBarButton.Icon>
@@ -355,7 +350,8 @@
                                 AutomationProperties.Name="{x:Bind GetEditorThemeToolTip(WebViewEditor.IsEditorDarkMode), Mode=OneWay}"
                                 Click="ToggleEditorThemeClicked"
                                 LabelPosition="Collapsed"
-                                ToolTipService.ToolTip="{x:Bind GetEditorThemeToolTip(WebViewEditor.IsEditorDarkMode), Mode=OneWay}">
+                                ToolTipService.ToolTip="{x:Bind GetEditorThemeToolTip(WebViewEditor.IsEditorDarkMode), Mode=OneWay}"
+                                Visibility="Collapsed">
                                 <AppBarButton.Icon>
                                     <coreControls:WinoFontIcon Icon="{x:Bind GetEditorThemeIcon(WebViewEditor.IsEditorDarkMode), Mode=OneWay}" />
                                 </AppBarButton.Icon>
@@ -585,9 +581,8 @@
                 <!--  Mime Info  -->
                 <Grid
                     Grid.Row="1"
-                    Padding="16,0,16,4"
-                    ColumnSpacing="12"
-                    RowSpacing="3">
+                    Padding="{StaticResource Win10ComposeFieldsPadding}"
+                    ColumnSpacing="12">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
@@ -602,6 +597,26 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
+
+                    <!--  Windows 10 Mail separates the address rows with 1px dividers.  -->
+                    <Rectangle
+                        Grid.Row="0"
+                        Grid.ColumnSpan="2"
+                        Style="{StaticResource Win10ComposeDividerStyle}" />
+                    <Rectangle
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        Style="{StaticResource Win10ComposeDividerStyle}" />
+                    <Rectangle
+                        Grid.Row="2"
+                        Grid.ColumnSpan="2"
+                        Style="{StaticResource Win10ComposeDividerStyle}"
+                        Visibility="{x:Bind ViewModel.IsCCBCCVisible, Mode=OneWay}" />
+                    <Rectangle
+                        Grid.Row="3"
+                        Grid.ColumnSpan="2"
+                        Style="{StaticResource Win10ComposeDividerStyle}"
+                        Visibility="{x:Bind ViewModel.IsCCBCCVisible, Mode=OneWay}" />
 
                     <!--  From  -->
                     <TextBlock
@@ -739,15 +754,23 @@
                         Margin="0,4,0,0"
                         AutomationProperties.AutomationId="ComposeSubjectLabel"
                         Style="{StaticResource ComposeFieldLabelStyle}"
-                        Text="{x:Bind domain:Translator.ComposerSubject, Mode=OneTime}" />
+                        Text="{x:Bind domain:Translator.ComposerSubject, Mode=OneTime}"
+                        Visibility="Collapsed" />
 
+                    <!--  Windows 10 Mail's large, light subject line spans the full width with its label as the placeholder.  -->
                     <TextBox
                         x:Name="SubjectTextBox"
                         Grid.Row="4"
-                        Grid.Column="1"
-                        Margin="0,4,0,0"
+                        Grid.ColumnSpan="2"
+                        Margin="{StaticResource Win10ComposeSubjectMargin}"
+                        Padding="0,6,0,6"
                         AutomationProperties.AutomationId="SubjectTextBox"
+                        AutomationProperties.Name="{x:Bind domain:Translator.ComposerSubject, Mode=OneTime}"
+                        Background="Transparent"
                         BorderThickness="0"
+                        FontSize="{StaticResource Win10ComposeSubjectFontSize}"
+                        FontWeight="Light"
+                        PlaceholderText="{x:Bind winuiHelpers:XamlHelpers.TrimFieldLabel(domain:Translator.ComposerSubject), Mode=OneTime}"
                         PreviewKeyDown="SubjectTextBoxPreviewKeyDown"
                         TabIndex="5"
                         Text="{x:Bind ViewModel.Subject, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -953,11 +976,9 @@
         </Border>
         <Border
             Grid.Row="2"
-            Background="{ThemeResource ReadingPaneBackgroundColorBrush}"
-            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-            BorderThickness="1"
-            CornerRadius="{ThemeResource ControlCornerRadius}">
-            <Grid CornerRadius="{ThemeResource ControlCornerRadius}">
+            Padding="{StaticResource Win10ComposeBodyPadding}"
+            Background="{ThemeResource Win10ContentBackgroundBrush}">
+            <Grid>
                 <editor:WinoMailEditor
                     x:Name="WebViewEditor"
                     AutomationProperties.AutomationId="ComposeMailEditor"

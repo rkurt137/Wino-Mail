@@ -9,6 +9,15 @@ namespace Wino.Mail.WinUI.Helpers;
 
 internal static class WindowCleanupHelper
 {
+    // Shell chrome the window lends to a page (the search box and synchronization button shown in the
+    // message list header) belongs to the window, not to the page that happens to host it. Cleaning up
+    // that page must not dispose it; the window takes it back and disposes it when it closes.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, object> _lentElements = new();
+
+    public static void MarkLent(object element) => _lentElements.AddOrUpdate(element, element);
+
+    public static void UnmarkLent(object element) => _lentElements.Remove(element);
+
     public static void CleanupFrame(Frame? frame)
     {
         if (frame == null)
@@ -65,7 +74,7 @@ internal static class WindowCleanupHelper
     [DynamicWindowsRuntimeCast(typeof(DependencyObject))]
     private static void CleanupObject(object? instance, HashSet<object> visited)
     {
-        if (instance == null || !visited.Add(instance))
+        if (instance == null || _lentElements.TryGetValue(instance, out _) || !visited.Add(instance))
             return;
 
         switch (instance)

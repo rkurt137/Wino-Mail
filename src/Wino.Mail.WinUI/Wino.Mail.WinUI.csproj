@@ -219,6 +219,7 @@
     <Content Include="Assets\WinoLogo.png" />
     <Content Include="BackgroundImages\Acrylic.jpg" />
     <Content Include="BackgroundImages\Clouds.jpg" />
+    <Content Include="BackgroundImages\Win10Lake.svg" />
     <Content Include="BackgroundImages\Forest.jpg" />
     <Content Include="BackgroundImages\Garden.jpg" />
     <Content Include="BackgroundImages\Mica.jpg" />

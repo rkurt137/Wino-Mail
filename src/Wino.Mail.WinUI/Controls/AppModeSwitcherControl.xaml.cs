@@ -135,6 +135,14 @@ public sealed partial class AppModeSwitcherControl : UserControl, IRecipient<Lan
     {
         var mode = GetMode(e.Item);
 
+        // Windows 10 Mail opens Settings as a flyout over the current app instead of switching to it.
+        if (mode == WinoApplicationMode.Settings)
+        {
+            UpdateSelection(_statePersistenceService.ApplicationMode);
+            WeakReferenceMessenger.Default.Send(new Win10SettingsFlyoutRequested());
+            return;
+        }
+
         if (mode == _statePersistenceService.ApplicationMode)
             return;
 

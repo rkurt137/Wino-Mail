@@ -65,14 +65,23 @@
         <Grid Grid.RowSpan="2" Background="{ThemeResource WinoApplicationBackgroundColor}" />
         <UserControl x:Name="ShellTitleBarHost" IsTabStop="False">
             <Grid x:Name="TitleBarStateHost">
+                <!--  Solid title bar in the content color, with the pane's accent strip at the left (width set from code).  -->
+                <Border Background="{ThemeResource Win10ContentBackgroundBrush}" IsHitTestVisible="False" />
+                <Border
+                    x:Name="TitleBarPaneStrip"
+                    Width="0"
+                    HorizontalAlignment="Left"
+                    Background="{ThemeResource Win10PaneBackgroundBrush}"
+                    IsHitTestVisible="False" />
                 <TitleBar
                     x:Name="ShellTitleBar"
+                    Height="{StaticResource Win10TitleBarHeight}"
                     Margin="-2"
                     HorizontalContentAlignment="Stretch"
                     VerticalContentAlignment="Stretch"
                     BackRequested="BackButtonClicked"
-                    Background="{ThemeResource AppBarBackgroundColor}"
-                    IsPaneToggleButtonVisible="True"
+                    Background="Transparent"
+                    IsPaneToggleButtonVisible="False"
                     IsTabStop="False"
                     PaneToggleRequested="PaneButtonClicked">
                     <!--
@@ -85,7 +94,7 @@
                         right, so nothing in the title bar reflows while it is expanded either.
                     -->
                     <TitleBar.LeftHeader>
-                        <Grid VerticalAlignment="Center">
+                        <Grid x:Name="ShellTitleLeftHeaderGrid" VerticalAlignment="Center">
                             <StackPanel
                                 x:Name="ShellTitleHost"
                                 Margin="40,0,0,0"
@@ -136,6 +145,7 @@
                             ClearHistoryText="{x:Bind domain:Translator.SearchBar_ClearHistory}"
                             ClearSearchHistoryRequested="TitleBarClearSearchHistoryRequested"
                             ClearText="{x:Bind domain:Translator.SearchBar_Close}"
+                            CornerRadius="{StaticResource Win10SearchBoxCornerRadius}"
                             FilterText="{x:Bind domain:Translator.SearchBar_SearchOptions}"
                             LocalText="{x:Bind domain:Translator.SettingsAppPreferences_SearchMode_Local}"
                             OnlineText="{x:Bind domain:Translator.SettingsAppPreferences_SearchMode_Online}"
@@ -256,7 +266,7 @@
                                 Background="Transparent"
                                 BorderBrush="Transparent"
                                 ToolTipService.ToolTip="{x:Bind domain:Translator.WinoAccount_Titlebar_SignedOutTitle}"
-                                Visibility="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolToVisibilityConverter(PreferencesService.IsWinoAccountButtonHidden), Mode=OneTime}">
+                                Visibility="Collapsed">
                                 <Button.Flyout>
                                     <Flyout
                                         x:Name="WinoAccountFlyout"
@@ -489,6 +499,24 @@
             Grid.Row="1"
             HorizontalAlignment="Right"
             Canvas.ZIndex="2000" />
+
+        <!--  Windows 10 Mail's Settings flyout. Clicking anywhere outside it closes it.  -->
+        <Border
+            x:Name="Win10SettingsDismissLayer"
+            Grid.Row="1"
+            Background="Transparent"
+            Canvas.ZIndex="2100"
+            PointerPressed="Win10SettingsDismissLayerPressed"
+            Visibility="Collapsed" />
+        <coreControls:Win10SettingsFlyout
+            x:Name="Win10SettingsFlyoutControl"
+            Grid.Row="1"
+            AutomationProperties.AutomationId="Win10SettingsFlyout"
+            Canvas.ZIndex="2101"
+            CloseRequested="Win10SettingsCloseRequested"
+            SettingsPageRequested="Win10SettingsPageRequested"
+            Visibility="Collapsed"
+            WhatsNewRequested="Win10SettingsWhatsNewRequested" />
 
         <coreControls:WinoInfoBar
             x:Name="ShellInfoBar"

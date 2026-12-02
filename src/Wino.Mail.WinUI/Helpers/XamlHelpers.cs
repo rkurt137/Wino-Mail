@@ -39,6 +39,35 @@ namespace Wino.Mail.WinUI.Helpers;
 
 public static class XamlHelpers
 {
+    private const string Win10DefaultBackgroundPicture = "ms-appx:///BackgroundImages/Win10Lake.svg";
+
+    /// <summary>
+    /// Windows 10 Mail's background picture for the empty reading pane: the active theme's
+    /// wallpaper when it has one, otherwise the lake-and-mountains default.
+    /// </summary>
+    public static ImageSource GetWin10BackgroundPicture()
+    {
+        if (Application.Current.Resources.TryGetValue("Wallpaper", out var value)
+            && value is string wallpaper
+            && !string.IsNullOrWhiteSpace(wallpaper))
+        {
+            return new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri(wallpaper));
+        }
+
+        return new Microsoft.UI.Xaml.Media.Imaging.SvgImageSource(new Uri(Win10DefaultBackgroundPicture));
+    }
+
+    /// <summary>"You &lt;me@example.com&gt;" becomes "You": Windows 10 Mail names recipients without their address.</summary>
+    public static string GetNameWithoutAddress(string nameAndAddress)
+    {
+        var text = nameAndAddress ?? string.Empty;
+        var open = text.IndexOf(" <", StringComparison.Ordinal);
+        return open > 0 ? text[..open] : text;
+    }
+
+    /// <summary>Turns a field label such as "Subject: " into a placeholder ("Subject").</summary>
+    public static string TrimFieldLabel(string label) => (label ?? string.Empty).Trim().TrimEnd(':').TrimEnd();
+
     private static CultureInfo AppDisplayCulture => CultureInfo.CurrentCulture;
     private static IPreferencesService? PreferencesService => WinoApplication.Current.Services.GetService<IPreferencesService>();
     private static IPictureStorageService PictureStorageService => WinoApplication.Current.Services.GetRequiredService<IPictureStorageService>();
@@ -126,15 +155,9 @@ public static class XamlHelpers
         => kind == global::Wino.Mail.Controls.Core.MailListRowKind.ThreadChild ? new Thickness(20, 0, 0, 0) : new Thickness(0);
     public static Thickness GetDetailedMailListRowMargin(global::Wino.Mail.Controls.Core.MailListRowKind kind)
         => kind == global::Wino.Mail.Controls.Core.MailListRowKind.ThreadChild ? new Thickness(24, 0, 0, 0) : new Thickness(0);
-    public static Thickness GetMailGroupHeaderPadding()
-        => (PreferencesService?.MailItemDisplayMode ?? MailListDisplayMode.Spacious) switch
-        {
-            MailListDisplayMode.Compact => new Thickness(12, 8, 12, 8),
-            MailListDisplayMode.Medium => new Thickness(12, 10, 12, 10),
-            _ => new Thickness(12),
-        };
-    public static Thickness GetMailGroupHeaderMargin()
-        => PreferencesService?.MailItemDisplayMode == MailListDisplayMode.Compact ? new Thickness(0, 0, 0, 4) : new Thickness(0, 0, 0, 6);
+    // Windows 10 Mail: a small gray caption on its divider, the same at every spacing, flush with the rows.
+    public static Thickness GetMailGroupHeaderPadding() => new(16, 10, 16, 4);
+    public static Thickness GetMailGroupHeaderMargin() => new(0);
     public static bool IsThreadMessageHead(global::Wino.Mail.Controls.Core.MailListRowKind kind)
         => kind == global::Wino.Mail.Controls.Core.MailListRowKind.ThreadHead;
     public static WinoIconGlyph GetThreadChevronGlyph(bool isExpanded) => isExpanded ? WinoIconGlyph.ChevronDown : WinoIconGlyph.ChevronRight;
@@ -648,7 +671,7 @@ public static class XamlHelpers
         => (PreferencesService?.IsShowPreviewEnabled ?? true) && ShouldDisplayPreview(text) ? Visibility.Visible : Visibility.Collapsed;
 
     public static bool GetMailItemSenderPictureVisibility()
-        => PreferencesService?.IsShowSenderPicturesEnabled ?? true;
+        => false; // Windows 10 Mail rows carry no sender pictures.
 
     public static string GetCreationDateString(DateTime date, TimeFormatPreference timeFormatPreference)
     {

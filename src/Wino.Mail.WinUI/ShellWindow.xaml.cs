@@ -23,6 +23,7 @@ using Wino.Core.Domain.Models.Navigation;
 using Wino.Mail.Controls.Core.SearchBar;
 using Wino.Mail.WinUI.Activation;
 using Wino.Mail.WinUI.Extensions;
+using Wino.Mail.WinUI.Controls;
 using Wino.Mail.WinUI.Helpers;
 using Wino.Mail.WinUI.Interfaces;
 using Wino.Mail.WinUI.Models;
@@ -44,6 +45,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
     IRecipient<ApplicationThemeChanged>,
     IRecipient<InfoBarMessageRequested>,
     IRecipient<TitleBarShellContentUpdated>,
+    IRecipient<Win10SettingsFlyoutRequested>,
     IRecipient<WinoAccountProfileUpdatedMessage>,
     IRecipient<WinoAccountProfileDeletedMessage>,
     IRecipient<DailyBriefingStateChanged>,
@@ -78,6 +80,12 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
 
     private bool _calendarReminderServerStartAttempted;
     private ITitleBarSearchHost? _activeTitleBarSearchHost;
+    private IEmbeddedSearchBoxHost? _embeddedSearchBoxHost;
+    private WinoAppShell? _paneStripSource;
+    private double _paneStripWidth;
+    private bool _titleReservesSynchronizationButton;
+    private const double ShellTitleLeftGap = 14;
+    private string? _lastTitleBarWidthState;
     private IShellMenuProvider? _activeSynchronizationProvider;
     private float? _shellTitleOpacity;
     private const double ShellTitleSynchronizationButtonInset = 40;
@@ -161,9 +169,20 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
 
     private void ApplyTitleBarWidthState(string? stateName)
     {
-        var isCompact = stateName is not null and not "WideTitleBarState";
-
+        _lastTitleBarWidthState = stateName;
         ShellTitleHost.Visibility = stateName == "MinimalTitleBarState" ? Visibility.Collapsed : Visibility.Visible;
+
+        // Embedded in the message list header, the field fills the list's width instead of following the window.
+        if (_embeddedSearchBoxHost is not null)
+        {
+            TitleBarSearchBox.IsCompact = false;
+            TitleBarSearchBox.MinWidth = 0;
+            TitleBarSearchBox.MaxWidth = double.PositiveInfinity;
+            TitleBarSearchBox.HorizontalAlignment = HorizontalAlignment.Stretch;
+            return;
+        }
+
+        var isCompact = stateName is not null and not "WideTitleBarState";
         TitleBarSearchBox.IsCompact = isCompact;
 
         // The wide field contracts with the title bar before switching to the compact icon. The icon
@@ -278,7 +297,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
     {
         var unlockedVisibility = _isAppLocked ? Visibility.Collapsed : Visibility.Visible;
 
-        ShellTitleBar.IsPaneToggleButtonVisible = !_isAppLocked;
+        ShellTitleBar.IsPaneToggleButtonVisible = false;
         TitleBarSearchBox.Visibility = unlockedVisibility;
         TitleBarRightHeaderPanel.Visibility = unlockedVisibility;
         ShellSubtitleText.Visibility = unlockedVisibility;
@@ -397,9 +416,121 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
         }
 
         _isBackButtonVisibilityReady = true;
+        AttachPaneStrip();
         ApplyTitleBarSearchHost();
         ApplyShellSynchronizationProvider();
         RefreshBackButtonVisibility();
+    }
+
+    /// <summary>
+    /// Windows 10 Mail paints the title bar above the navigation pane in the pane's accent color,
+    /// as wide as the pane currently is. The shell page reports that width as the pane opens,
+    /// closes, resizes or changes display mode.
+    /// </summary>
+    private void AttachPaneStrip()
+    {
+        var shell = MainShellFrame.Content as WinoAppShell;
+        if (ReferenceEquals(_paneStripSource, shell))
+            return;
+
+        if (_paneStripSource is not null)
+            _paneStripSource.PaneStripWidthChanged -= PaneStripWidthChanged;
+
+        _paneStripSource = shell;
+
+        if (shell is not null)
+            shell.PaneStripWidthChanged += PaneStripWidthChanged;
+
+        ApplyPaneStripWidth(shell?.PaneStripWidth ?? 0);
+    }
+
+    public void Receive(Win10SettingsFlyoutRequested message)
+        => DispatcherQueue.TryEnqueue(() =>
+        {
+            if (_isAppLocked)
+                return;
+
+            if (Win10SettingsFlyoutControl.IsOpen)
+                CloseWin10Settings();
+            else
+                OpenWin10Settings();
+        });
+
+    private void OpenWin10Settings()
+    {
+        Win10SettingsDismissLayer.Visibility = Visibility.Visible;
+        Win10SettingsFlyoutControl.Open();
+    }
+
+    private void CloseWin10Settings()
+    {
+        Win10SettingsDismissLayer.Visibility = Visibility.Collapsed;
+        Win10SettingsFlyoutControl.Close();
+    }
+
+    private void Win10SettingsDismissLayerPressed(object sender, Microsoft.UI.Xaml.Input.PointerRoutedEventArgs e)
+        => CloseWin10Settings();
+
+    private void Win10SettingsCloseRequested(object? sender, EventArgs e) => CloseWin10Settings();
+
+    private void Win10SettingsPageRequested(object? sender, WinoPage page)
+    {
+        CloseWin10Settings();
+        NavigationService.Navigate(WinoPage.SettingsPage, page);
+    }
+
+    private void Win10SettingsWhatsNewRequested(object? sender, EventArgs e)
+    {
+        CloseWin10Settings();
+        WhatsNewButtonClicked(this, new RoutedEventArgs());
+    }
+
+    private void PaneStripWidthChanged(object? sender, double width)
+        => DispatcherQueue.TryEnqueue(() => ApplyPaneStripWidth(width));
+
+    private void ApplyPaneStripWidth(double width)
+    {
+        if (_isAppLocked)
+            width = 0;
+
+        TitleBarPaneStrip.Width = width;
+        _paneStripWidth = width;
+        ApplyShellTitleInset();
+    }
+
+    /// <summary>
+    /// Windows 10 Mail leaves the strip above the pane empty and starts the window title (and the
+    /// title bar's synchronization button, in modes that keep it there) right after the pane.
+    /// </summary>
+    private void ApplyShellTitleInset()
+    {
+        var left = _paneStripWidth + ShellTitleLeftGap;
+        var margin = new Thickness(left + (_titleReservesSynchronizationButton ? ShellTitleSynchronizationButtonInset : 0), 0, 0, 0);
+
+        if (_embeddedSearchBoxHost is null)
+            ShellSynchronizationButton.Margin = new Thickness(left - 2, 0, 0, 0);
+
+        if (ShellTitleHost.Margin == margin)
+            return;
+
+        ShellTitleHost.Margin = margin;
+        ShellTitleBar.RecomputeDragRegions();
+    }
+
+    private static DependencyObject? FindDescendantByName(DependencyObject root, string name)
+    {
+        var count = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(root);
+        for (var i = 0; i < count; i++)
+        {
+            var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(root, i);
+            if (child is FrameworkElement element && element.Name == name)
+                return child;
+
+            if (FindDescendantByName(child, name) is { } match)
+                return match;
+        }
+
+        return null;
     }
 
     private async Task StartCalendarReminderServerAsync()
@@ -630,7 +761,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
         try
         {
             var shouldShow = await WhatsNewService.ShouldShowShellEntryAsync().ConfigureAwait(false);
-            DispatcherQueue.TryEnqueue(() => WhatsNewButton.Visibility = shouldShow ? Visibility.Visible : Visibility.Collapsed);
+            DispatcherQueue.TryEnqueue(() => WhatsNewButton.Visibility = Visibility.Collapsed);
         }
         catch (Exception exception)
         {
@@ -704,9 +835,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
     private void RefreshDailyBriefingButtonVisibility()
     {
         var isMailMode = StatePersistanceService.ApplicationMode == WinoApplicationMode.Mail;
-        DailyBriefingToggleButton.Visibility = isMailMode && _hasDailyBriefingAccess
-            ? Visibility.Visible
-            : Visibility.Collapsed;
+        DailyBriefingToggleButton.Visibility = Visibility.Collapsed;
     }
 
     private void UpdateTitleBarColors(bool isDarkTheme)
@@ -728,6 +857,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
         }
         ClearPageSearchBindings();
         _activeTitleBarSearchHost = ResolveActiveTitleBarSearchHost();
+        PlaceSearchChrome(_activeTitleBarSearchHost as IEmbeddedSearchBoxHost);
         if (_activeTitleBarSearchHost is BasePage page)
         {
             TitleBarSearchBox.SetBinding(Wino.Mail.Controls.SearchBar.WinoSearchBar.HeaderFlyoutProperty,
@@ -738,6 +868,54 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
                 new Binding { Source = page, Path = new PropertyPath(nameof(BasePage.SelectedHeaderButtonTitle)), Mode = BindingMode.OneWay });
         }
         SynchronizeTitleBarSearchBox(resetReach: true);
+    }
+
+    /// <summary>
+    /// Moves the search box and the synchronization button between the title bar and the active
+    /// page's header. Reparenting keeps every handler, binding and flyout wired to the same
+    /// instances, so search behaves identically in either place.
+    /// </summary>
+    private void PlaceSearchChrome(IEmbeddedSearchBoxHost? host)
+    {
+        if (ReferenceEquals(_embeddedSearchBoxHost, host))
+            return;
+
+        if (_embeddedSearchBoxHost is not null)
+        {
+            _embeddedSearchBoxHost.SearchBoxSlotHost.Child = null;
+            _embeddedSearchBoxHost.SynchronizationButtonSlotHost.Child = null;
+        }
+        else
+        {
+            ShellTitleBar.Content = null;
+            ShellTitleLeftHeaderGrid.Children.Remove(ShellSynchronizationButton);
+        }
+
+        _embeddedSearchBoxHost = host;
+
+        // At the right edge of the message list the progress pill would grow under the reading pane,
+        // so there it is mirrored to grow leftwards over the search field instead.
+        ShellSynchronizationButton.FlowDirection = host is null ? FlowDirection.LeftToRight : FlowDirection.RightToLeft;
+
+        if (host is not null)
+        {
+            ShellSynchronizationButton.Margin = new Thickness(0);
+            WindowCleanupHelper.MarkLent(TitleBarSearchBox);
+            WindowCleanupHelper.MarkLent(ShellSynchronizationButton);
+            host.SearchBoxSlotHost.Child = TitleBarSearchBox;
+            host.SynchronizationButtonSlotHost.Child = ShellSynchronizationButton;
+        }
+        else
+        {
+            WindowCleanupHelper.UnmarkLent(TitleBarSearchBox);
+            WindowCleanupHelper.UnmarkLent(ShellSynchronizationButton);
+            ShellTitleBar.Content = TitleBarSearchBox;
+            ShellTitleLeftHeaderGrid.Children.Add(ShellSynchronizationButton);
+        }
+
+        ApplyShellTitleInset();
+        ApplyTitleBarWidthState(_lastTitleBarWidthState);
+        RefreshShellSynchronizationButton();
     }
 
     private void ClearPageSearchBindings()
@@ -967,17 +1145,24 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
             return;
         }
 
-        ShellTitleText.Text = StatePersistanceService.AppModeTitle;
-        ShellSubtitleText.Text = StatePersistanceService.CoreWindowTitle;
+        // Windows 10 Mail's title bar names only what is open, folder first ("Inbox - Gmail").
+        var context = ToWindows10TitleOrder(StatePersistanceService.CoreWindowTitle);
+        ShellTitleText.Text = string.IsNullOrWhiteSpace(context) ? StatePersistanceService.AppModeTitle : context;
+        ShellSubtitleText.Text = string.Empty;
         Title = string.IsNullOrWhiteSpace(StatePersistanceService.CoreWindowTitle)
             ? StatePersistanceService.AppModeTitle
             : $"{StatePersistanceService.AppModeTitle} - {StatePersistanceService.CoreWindowTitle}";
     }
 
+    private static string ToWindows10TitleOrder(string? accountAndFolder)
+    {
+        var parts = (accountAndFolder ?? string.Empty).Split(" - ");
+        return parts.Length == 2 ? $"{parts[1]} - {parts[0]}" : accountAndFolder ?? string.Empty;
+    }
+
+    // The Windows 10 skin keeps the title bar to the title and the caption buttons.
     private void UpdateWinoAccountButtonVisibility()
-        => WinoAccountButton.Visibility = PreferencesService.IsWinoAccountButtonHidden
-            ? Visibility.Collapsed
-            : Visibility.Visible;
+        => WinoAccountButton.Visibility = Visibility.Collapsed;
 
     public void PrepareForClose()
     {
@@ -1022,6 +1207,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
     private void DetachTitleBarSearchHost()
     {
         ClearPageSearchBindings();
+        PlaceSearchChrome(null);
         _activeTitleBarSearchHost = null;
         TitleBarSearchBox.ItemsSource = null;
         TitleBarSearchBox.SearchHistoryItemsSource = null;
@@ -1103,7 +1289,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
         var state = provider.SynchronizationState;
 
         ShellSynchronizationButton.Visibility = Visibility.Visible;
-        SetShellTitleReservesSynchronizationButton(true);
+        SetShellTitleReservesSynchronizationButton(_embeddedSearchBoxHost is null);
         ShellSynchronizationButton.IsSynchronizing = state.IsSynchronizing;
         ShellSynchronizationButton.IsIndeterminate = state.IsIndeterminate;
         ShellSynchronizationButton.Progress = state.ProgressPercentage;
@@ -1116,7 +1302,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
         ShellSynchronizationButton.IsEnabled = provider.CanSynchronize || state.IsSynchronizing;
 
         // The expanded pill overhangs the title, so the title steps aside while it is out.
-        SetShellTitleFaded(state.IsSynchronizing);
+        SetShellTitleFaded(state.IsSynchronizing && _embeddedSearchBoxHost is null);
 
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(ShellSynchronizationButton,
             state.IsSynchronizing
@@ -1155,14 +1341,11 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
     /// </summary>
     private void SetShellTitleReservesSynchronizationButton(bool reserve)
     {
-        var margin = new Thickness(reserve ? ShellTitleSynchronizationButtonInset : 0, 0, 0, 0);
-
-        if (ShellTitleHost.Margin == margin)
+        if (_titleReservesSynchronizationButton == reserve)
             return;
 
-        ShellTitleHost.Margin = margin;
-        // ShellTitleBar.UpdateLayout();
-        ShellTitleBar.RecomputeDragRegions();
+        _titleReservesSynchronizationButton = reserve;
+        ApplyShellTitleInset();
     }
 
     /// <summary>
@@ -1251,6 +1434,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
     private void RegisterRecipients()
     {
         WeakReferenceMessenger.Default.Register<TitleBarShellContentUpdated>(this);
+        WeakReferenceMessenger.Default.Register<Win10SettingsFlyoutRequested>(this);
         WeakReferenceMessenger.Default.Register<ApplicationThemeChanged>(this);
         WeakReferenceMessenger.Default.Register<InfoBarMessageRequested>(this);
         WeakReferenceMessenger.Default.Register<WinoAccountProfileUpdatedMessage>(this);
@@ -1269,6 +1453,7 @@ public sealed partial class ShellWindow : WindowEx, IWinoShellWindow,
     private void UnregisterRecipients()
     {
         WeakReferenceMessenger.Default.Unregister<TitleBarShellContentUpdated>(this);
+        WeakReferenceMessenger.Default.Unregister<Win10SettingsFlyoutRequested>(this);
         WeakReferenceMessenger.Default.Unregister<ApplicationThemeChanged>(this);
         WeakReferenceMessenger.Default.Unregister<InfoBarMessageRequested>(this);
         WeakReferenceMessenger.Default.Unregister<WinoAccountProfileUpdatedMessage>(this);

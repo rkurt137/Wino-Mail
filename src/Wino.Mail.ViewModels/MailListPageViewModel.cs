@@ -794,7 +794,9 @@ public partial class MailListPageViewModel : MailBaseViewModel,
             return;
         }
 
-        if (propertyName == nameof(IPreferencesService.IsThreadingEnabled))
+        // Spacing picks a different row template, which only applies to rows realized again; reload so a
+        // change made over the list (Windows 10 Mail's Settings flyout) shows at once.
+        if (propertyName is nameof(IPreferencesService.IsThreadingEnabled) or nameof(IPreferencesService.MailItemDisplayMode))
         {
             RefreshMailListOptions();
 

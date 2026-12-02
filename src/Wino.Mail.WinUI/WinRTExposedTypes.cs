@@ -86,6 +86,7 @@ using WinRT;
 [assembly: GeneratedWinRTExposedExternalType(typeof(MenuItemCollection))]
 [assembly: GeneratedWinRTExposedExternalType(typeof(NewMailMenuItem))]
 [assembly: GeneratedWinRTExposedExternalType(typeof(SeperatorItem))]
+[assembly: GeneratedWinRTExposedExternalType(typeof(FolderAreaSeperatorItem))]
 [assembly: GeneratedWinRTExposedExternalType(typeof(AccountMenuItem))]
 [assembly: GeneratedWinRTExposedExternalType(typeof(MergedAccountMenuItem))]
 [assembly: GeneratedWinRTExposedExternalType(typeof(AccountGroupMenuItem))]

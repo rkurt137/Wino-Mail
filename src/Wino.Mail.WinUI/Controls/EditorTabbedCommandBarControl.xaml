@@ -99,7 +99,7 @@
                 </toolkit:TabbedCommandBarItem.Resources>
 
                 <!--  Font  -->
-                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}">
+                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}" Visibility="Collapsed">
                     <ComboBox
                         x:Name="FontFamilyComboBox"
                         MinWidth="152"
@@ -112,7 +112,7 @@
                         ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_Font, Mode=OneTime}" />
                 </AppBarElementContainer>
 
-                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}">
+                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}" Visibility="Collapsed">
                     <ComboBox
                         x:Name="FontSizeComboBox"
                         MinWidth="76"
@@ -125,7 +125,7 @@
                         ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_FontSize, Mode=OneTime}" />
                 </AppBarElementContainer>
 
-                <AppBarSeparator />
+                <AppBarSeparator Visibility="Collapsed" />
 
                 <!--  Character formatting  -->
                 <AppBarToggleButton
@@ -166,14 +166,15 @@
                     AutomationProperties.AutomationId="StrikeButton"
                     Click="StrikeButton_Click"
                     Label="{x:Bind domain:Translator.Composer_Strikethrough, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_Strikethrough, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_Strikethrough, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarToggleButton.Icon>
                         <controls:WinoFontIcon Icon="TextStrikethrough" />
                     </AppBarToggleButton.Icon>
                 </AppBarToggleButton>
 
                 <!--  Text color: the swatch under the "A" is the current color, the chevron opens the palette.  -->
-                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}">
+                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}" Visibility="Collapsed">
                     <SplitButton
                         x:Name="TextColorSplitButton"
                         AutomationProperties.AutomationId="TextColorSplitButton"
@@ -220,7 +221,7 @@
                 </AppBarElementContainer>
 
                 <!--  Highlight: the "A" sits on the current highlight color.  -->
-                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}">
+                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}" Visibility="Collapsed">
                     <SplitButton
                         x:Name="HighlightColorSplitButton"
                         AutomationProperties.AutomationId="HighlightColorSplitButton"
@@ -269,16 +270,17 @@
                     AutomationProperties.AutomationId="ClearFormattingButton"
                     Click="ClearFormattingButton_Click"
                     Label="{x:Bind domain:Translator.Composer_ClearFormatting, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_ClearFormattingShortcut, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_ClearFormattingShortcut, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarButton.Icon>
                         <controls:WinoFontIcon Icon="TextClearFormatting" />
                     </AppBarButton.Icon>
                 </AppBarButton>
 
-                <AppBarSeparator />
+                <AppBarSeparator Visibility="Collapsed" />
 
                 <!--  Paragraph  -->
-                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}">
+                <AppBarElementContainer Style="{StaticResource PickerContainerStyle}" Visibility="Collapsed">
                     <ComboBox
                         x:Name="ParagraphStyleComboBox"
                         MinWidth="132"
@@ -297,7 +299,8 @@
                     AutomationProperties.AutomationId="BulletListButton"
                     Click="BulletListButton_Click"
                     Label="{x:Bind domain:Translator.Composer_BulletList, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_BulletList, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_BulletList, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarToggleButton.Icon>
                         <controls:WinoFontIcon Icon="TextBulletList" />
                     </AppBarToggleButton.Icon>
@@ -308,7 +311,8 @@
                     AutomationProperties.AutomationId="OrderedListButton"
                     Click="OrderedListButton_Click"
                     Label="{x:Bind domain:Translator.Composer_OrderedList, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_OrderedList, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_OrderedList, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarToggleButton.Icon>
                         <controls:WinoFontIcon Icon="TextNumberList" />
                     </AppBarToggleButton.Icon>
@@ -319,7 +323,8 @@
                     AutomationProperties.AutomationId="OutdentButton"
                     Click="OutdentButton_Click"
                     Label="{x:Bind domain:Translator.Composer_Outdent, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_Outdent, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_Outdent, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarButton.Icon>
                         <controls:WinoFontIcon Icon="TextIndentDecrease" />
                     </AppBarButton.Icon>
@@ -330,7 +335,8 @@
                     AutomationProperties.AutomationId="IndentButton"
                     Click="IndentButton_Click"
                     Label="{x:Bind domain:Translator.Composer_Indent, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_Indent, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_Indent, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarButton.Icon>
                         <controls:WinoFontIcon Icon="TextIndentIncrease" />
                     </AppBarButton.Icon>
@@ -342,7 +348,8 @@
                     AutomationProperties.AutomationId="AlignLeftButton"
                     Click="AlignmentButton_Click"
                     Label="{x:Bind domain:Translator.Composer_AlignLeft, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_AlignLeft, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_AlignLeft, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarToggleButton.Icon>
                         <controls:WinoFontIcon Icon="TextAlignLeft" />
                     </AppBarToggleButton.Icon>
@@ -353,7 +360,8 @@
                     AutomationProperties.AutomationId="AlignCenterButton"
                     Click="AlignmentButton_Click"
                     Label="{x:Bind domain:Translator.Composer_AlignCenter, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_AlignCenter, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_AlignCenter, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarToggleButton.Icon>
                         <controls:WinoFontIcon Icon="TextAlignCenter" />
                     </AppBarToggleButton.Icon>
@@ -364,7 +372,8 @@
                     AutomationProperties.AutomationId="AlignRightButton"
                     Click="AlignmentButton_Click"
                     Label="{x:Bind domain:Translator.Composer_AlignRight, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_AlignRight, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_AlignRight, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarToggleButton.Icon>
                         <controls:WinoFontIcon Icon="TextAlignRight" />
                     </AppBarToggleButton.Icon>
@@ -375,7 +384,8 @@
                     AutomationProperties.AutomationId="AlignJustifyButton"
                     Click="AlignmentButton_Click"
                     Label="{x:Bind domain:Translator.Composer_AlignJustify, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_AlignJustify, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_AlignJustify, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarToggleButton.Icon>
                         <controls:WinoFontIcon Icon="TextAlignJustify" />
                     </AppBarToggleButton.Icon>
@@ -385,7 +395,8 @@
                     x:Name="LineSpacingButton"
                     AutomationProperties.AutomationId="LineSpacingButton"
                     Label="{x:Bind domain:Translator.Composer_LineSpacing, Mode=OneTime}"
-                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_LineSpacing, Mode=OneTime}">
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Composer_LineSpacing, Mode=OneTime}"
+                    Visibility="Collapsed">
                     <AppBarButton.Icon>
                         <controls:WinoFontIcon Icon="TextLineSpacing" />
                     </AppBarButton.Icon>

@@ -61,14 +61,14 @@
                     <Style x:Key="PageRootBorderStyle" TargetType="Border">
 
                         <Setter Property="BorderBrush" Value="{StaticResource CardStrokeColorDefaultBrush}" />
-                        <Setter Property="CornerRadius" Value="7" />
+                        <Setter Property="CornerRadius" Value="0" />
                         <Setter Property="BorderThickness" Value="1" />
                     </Style>
 
                     <Style x:Key="InformationAreaGridStyle" TargetType="Grid">
                         <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
                         <Setter Property="BorderBrush" Value="{ThemeResource DividerStrokeColorDefaultBrush}" />
-                        <Setter Property="CornerRadius" Value="8" />
+                        <Setter Property="CornerRadius" Value="0" />
                         <Setter Property="Padding" Value="16" />
                     </Style>
 
@@ -86,7 +86,7 @@
                         x:Key="WinoDialogStyle"
                         BasedOn="{StaticResource DefaultContentDialogStyle}"
                         TargetType="ContentDialog">
-                        <Setter Property="CornerRadius" Value="8" />
+                        <Setter Property="CornerRadius" Value="0" />
                         <Setter Property="Padding" Value="24" />
                     </Style>
 
@@ -139,6 +139,7 @@
                 <coreStyles:WinoExpanderStyle />
                 <ResourceDictionary Source="/Styles/WinoAppShellNavigationViewStyle.xaml" />
                 <ResourceDictionary Source="/Styles/CalendarViewStyles.xaml" />
+                <ResourceDictionary Source="/Styles/Windows10Skin.xaml" />
                 <ResourceDictionary Source="AppThemes/Default.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

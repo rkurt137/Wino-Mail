@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Windows 10 Mail skin. Merged after every Wino style dictionary and before the runtime theme
+    dictionary, so it must not define keys the AppThemes define (WinoApplicationBackgroundColor,
+    AppBarBackgroundColor, MailListHeaderBackgroundColor).
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
+    <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
+
+    <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI</FontFamily>
+    <!--  Windows 10 Mail's line icons. The font ships with Windows 10 and 11.  -->
+    <FontFamily x:Key="Win10IconFontFamily">Segoe MDL2 Assets</FontFamily>
+
+    <x:Double x:Key="Win10TitleBarHeight">32</x:Double>
+    <x:Double x:Key="Win10SettingsFlyoutWidth">340</x:Double>
+    <Thickness x:Key="Win10ListTabsPadding">8,0,4,6</Thickness>
+    <Thickness x:Key="NavigationViewBorderThickness">0</Thickness>
+    <x:Double x:Key="Win10PaneExpandedWidth">260</x:Double>
+    <x:Double x:Key="Win10PaneCompactWidth">48</x:Double>
+    <x:Double x:Key="Win10ListHeaderButtonSize">36</x:Double>
+    <x:Double x:Key="Win10SearchBoxHeight">32</x:Double>
+    <x:Double x:Key="Win10GroupHeaderFontSize">12</x:Double>
+    <x:Double x:Key="Win10UnreadBarWidth">4</x:Double>
+    <Thickness x:Key="Win10ListHeaderPadding">8,8,4,4</Thickness>
+    <Thickness x:Key="Win10DividerRightThickness">0,0,1,0</Thickness>
+    <CornerRadius x:Key="Win10SearchBoxCornerRadius">0</CornerRadius>
+
+    <x:Double x:Key="Win10RowBaseFontSize">13</x:Double>
+    <x:Double x:Key="Win10SenderFontSize">15</x:Double>
+    <x:Double x:Key="Win10PreviewFontSize">13</x:Double>
+    <Thickness x:Key="Win10CompactRowPadding">16,5,12,5</Thickness>
+    <Thickness x:Key="Win10MediumRowPadding">16,9,12,10</Thickness>
+    <Thickness x:Key="Win10SpaciousRowPadding">16,13,12,14</Thickness>
+
+    <x:Double x:Key="Win10ComposeSubjectFontSize">22</x:Double>
+    <Thickness x:Key="Win10ComposeFieldsPadding">20,0,20,4</Thickness>
+    <Thickness x:Key="Win10ComposeSubjectMargin">0,12,0,4</Thickness>
+    <Thickness x:Key="Win10ComposeBodyPadding">12,0,12,0</Thickness>
+    <Style x:Key="Win10ComposeDividerStyle" TargetType="Rectangle">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="VerticalAlignment" Value="Bottom" />
+        <Setter Property="Fill" Value="{ThemeResource Win10DividerBrush}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+
+    <x:Double x:Key="Win10ReadingToolbarHeight">48</x:Double>
+    <x:Double x:Key="Win10SubjectFontSize">24</x:Double>
+    <Thickness x:Key="Win10ReadingPanePadding">20,0,20,0</Thickness>
+    <Thickness x:Key="Win10ReadingToolbarMargin">-12,0,-12,4</Thickness>
+    <Thickness x:Key="Win10SubjectMargin">0,8,0,12</Thickness>
+    <Thickness x:Key="Win10SenderBlockPadding">0,0,0,2</Thickness>
+    <Thickness x:Key="Win10RecipientsMargin">52,0,0,16</Thickness>
+    <Thickness x:Key="Win10ReadingBodyPadding">8,0,8,0</Thickness>
+    <Thickness x:Key="WinoSearchBarFieldBorderThickness">1</Thickness>
+
+    <Style x:Key="Win10ListHeaderButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="{StaticResource Win10ListHeaderButtonSize}" />
+        <Setter Property="Height" Value="{StaticResource Win10ListHeaderButtonSize}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="Win10SettingsFlyoutBackgroundBrush" Color="#F2F2F2" />
+            <Color x:Key="Win10ContentColor">#FFFFFF</Color>
+            <SolidColorBrush x:Key="Win10ContentBackgroundBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="Win10DividerBrush" Color="#E3E3E3" />
+            <SolidColorBrush x:Key="Win10SecondaryTextBrush" Color="#5C5C5C" />
+            <SolidColorBrush x:Key="Win10SearchBorderBrush" Color="#8A8A8A" />
+            <SolidColorBrush x:Key="WinoSearchBarFieldBorderBrush" Color="#8A8A8A" />
+            <SolidColorBrush x:Key="Win10SelectedRowBrush" Color="#CDE6F7" />
+            <SolidColorBrush x:Key="Win10PaneBackgroundBrush" Color="{ThemeResource SystemAccentColorDark1}" />
+            <SolidColorBrush x:Key="Win10PaneHoverBrush" Color="#1AFFFFFF" />
+            <SolidColorBrush x:Key="Win10PaneSelectedBrush" Color="#33FFFFFF" />
+            <SolidColorBrush x:Key="Win10UnreadBarBrush" Color="{ThemeResource SystemAccentColor}" />
+            <SolidColorBrush x:Key="Win10PaneBadgeForegroundBrush" Color="#FFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="Win10SettingsFlyoutBackgroundBrush" Color="#2B2B2B" />
+            <Color x:Key="Win10ContentColor">#1F1F1F</Color>
+            <SolidColorBrush x:Key="Win10ContentBackgroundBrush" Color="#1F1F1F" />
+            <SolidColorBrush x:Key="Win10DividerBrush" Color="#3B3B3B" />
+            <SolidColorBrush x:Key="Win10SecondaryTextBrush" Color="#C2C2C2" />
+            <SolidColorBrush x:Key="Win10SearchBorderBrush" Color="#7A7A7A" />
+            <SolidColorBrush x:Key="WinoSearchBarFieldBorderBrush" Color="#7A7A7A" />
+            <SolidColorBrush x:Key="Win10SelectedRowBrush" Color="#35506A" />
+            <SolidColorBrush x:Key="Win10PaneBackgroundBrush" Color="{ThemeResource SystemAccentColorDark1}" />
+            <SolidColorBrush x:Key="Win10PaneHoverBrush" Color="#1AFFFFFF" />
+            <SolidColorBrush x:Key="Win10PaneSelectedBrush" Color="#33FFFFFF" />
+            <SolidColorBrush x:Key="Win10UnreadBarBrush" Color="{ThemeResource SystemAccentColorLight2}" />
+
+            <!--  The shell pane always renders with the Dark theme on the accent color.  -->
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#1AFFFFFF" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundPressed" Color="#26FFFFFF" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#33FFFFFF" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#40FFFFFF" />
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPressed" Color="#2EFFFFFF" />
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="Transparent" />
+            <SolidColorBrush x:Key="Win10PaneBadgeForegroundBrush" Color="#FFFFFF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="HighContrast">
+            <SolidColorBrush x:Key="Win10SettingsFlyoutBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="Win10ContentBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="Win10DividerBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="Win10SecondaryTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="Win10SearchBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+            <SolidColorBrush x:Key="Win10SelectedRowBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Win10PaneBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+            <SolidColorBrush x:Key="Win10PaneHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Win10PaneSelectedBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Win10UnreadBarBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+            <SolidColorBrush x:Key="Win10PaneBadgeForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

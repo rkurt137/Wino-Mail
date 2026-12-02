@@ -81,6 +81,14 @@ public partial class MailAppShellViewModel : MailBaseViewModel,
 
     public IMenuItem CreateMailMenuItem = new NewMailMenuItem();
 
+    /// <summary>
+    /// The Windows app's Windows 10 Mail skin draws an "Accounts" caption between New Mail and the
+    /// account rows; the other heads keep their menus unchanged.
+    /// </summary>
+    private static bool ShowsAccountsSectionHeader => OperatingSystem.IsWindows();
+
+    private readonly ShellSectionHeaderMenuItem _accountsSectionHeader = new(Translator.MenuSection_Accounts);
+
     #endregion
 
     private const string IsActivateStartupLaunchAskedKey = nameof(IsActivateStartupLaunchAskedKey);
@@ -1695,6 +1703,9 @@ public partial class MailAppShellViewModel : MailBaseViewModel,
             {
                 MenuItems.Clear();
                 MenuItems.Add(CreateMailMenuItem);
+
+                if (ShowsAccountsSectionHeader)
+                    MenuItems.Add(_accountsSectionHeader);
             }).ConfigureAwait(false);
 
             await LoadAccountsAsync().ConfigureAwait(false);

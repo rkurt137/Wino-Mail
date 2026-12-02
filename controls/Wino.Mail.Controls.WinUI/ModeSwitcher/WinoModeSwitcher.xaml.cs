@@ -33,9 +33,9 @@ namespace Wino.Mail.Controls.ModeSwitcher;
 /// </summary>
 public sealed partial class WinoModeSwitcher : UserControl
 {
-    private const double HorizontalItemHeight = 32;
-    private const double PinnedItemWidth = 40;
-    private const double VerticalItemSize = 40;
+    private const double HorizontalItemHeight = 48;
+    private const double PinnedItemWidth = 48;
+    private const double VerticalItemSize = 48;
     private const float CardElevation = 12f;
     private const float ThumbElevation = 6f;
     private const string HorizontalLayoutStateName = "HorizontalLayout";

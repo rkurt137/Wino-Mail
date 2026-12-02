@@ -78,6 +78,26 @@ public sealed partial class WinoAppShell : Views.Abstract.WinoAppShellAbstract,
         // detached with the rest of the window state. It is set here, before the first layout,
         // so the navigation view builds its template in the remembered state.
         navigationView.IsPaneOpen = ViewModel.PreferencesService.IsNavigationPaneOpened;
+        navigationView.RegisterPropertyChangedCallback(NavigationView.OpenPaneLengthProperty,
+            (_, _) => UpdatePaneStripWidth(navigationView.DisplayMode, navigationView.IsPaneOpen));
+    }
+
+    /// <summary>The width of the navigation pane as drawn, which the window's title bar mirrors.</summary>
+    public double PaneStripWidth { get; private set; }
+
+    public event EventHandler<double>? PaneStripWidthChanged;
+
+    private void UpdatePaneStripWidth(NavigationViewDisplayMode displayMode, bool isPaneOpen)
+    {
+        var width = isPaneOpen
+            ? navigationView.OpenPaneLength
+            : displayMode == NavigationViewDisplayMode.Minimal ? 0 : navigationView.CompactPaneLength;
+
+        if (Math.Abs(PaneStripWidth - width) < 0.5)
+            return;
+
+        PaneStripWidth = width;
+        PaneStripWidthChanged?.Invoke(this, width);
     }
 
     public bool HasShellContent => InnerShellFrame.Content != null;
@@ -497,6 +517,21 @@ public sealed partial class WinoAppShell : Views.Abstract.WinoAppShellAbstract,
 
     // Compact and minimal panes close on width changes and light dismiss without touching the
     // preference, so the toggle reads the pane's actual state instead of the preference.
+    // The pane's own hamburger (Windows 10 Mail keeps it in the pane) toggles IsPaneOpen directly;
+    // an expanded pane remembers the state the user left it in, as the title bar button did.
+    private void NavigationPaneOpened(NavigationView sender, object args) => RememberPaneState(true);
+
+    private void NavigationPaneClosed(NavigationView sender, object args) => RememberPaneState(false);
+
+    private void RememberPaneState(bool isOpen)
+    {
+        if (_isPreparedForWindowClose || navigationView.DisplayMode != NavigationViewDisplayMode.Expanded)
+            return;
+
+        if (ViewModel.PreferencesService.IsNavigationPaneOpened != isOpen)
+            ViewModel.PreferencesService.IsNavigationPaneOpened = isOpen;
+    }
+
     public void ToggleNavigationPane()
     {
         if (_isPreparedForWindowClose)
@@ -633,6 +668,8 @@ public sealed partial class WinoAppShell : Views.Abstract.WinoAppShellAbstract,
 
         // A closed pane renders its items as an icon-only strip regardless of display mode.
         ViewModel.SetPaneCompact(!isPaneOpen);
+        Win10PaneState.Current.IsPaneOpen = isPaneOpen;
+        UpdatePaneStripWidth(displayMode, isPaneOpen);
     }
 
     #endregion

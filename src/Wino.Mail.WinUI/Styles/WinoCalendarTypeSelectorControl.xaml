@@ -4,6 +4,88 @@
     xmlns:calendar="using:Wino.Mail.WinUI.Controls.Calendar"
     xmlns:controls1="using:Wino.Mail.WinUI.Controls">
 
+    <!--
+        Windows 10 Calendar's view switcher: plain text tabs; the active one is semibold with a
+        2px accent underline instead of a filled button.
+    -->
+    <Style x:Key="Win10CalendarViewTabStyle" TargetType="AppBarToggleButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="AppBarToggleButton">
+                    <Grid
+                        x:Name="Root"
+                        Height="36"
+                        Padding="10,0"
+                        Background="{TemplateBinding Background}">
+                        <TextBlock
+                            x:Name="LabelText"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="{ThemeResource Win10SecondaryTextBrush}"
+                            Text="{TemplateBinding Label}" />
+                        <Rectangle
+                            x:Name="Underline"
+                            Height="2"
+                            VerticalAlignment="Bottom"
+                            Fill="{ThemeResource SystemControlForegroundAccentBrush}"
+                            Visibility="Collapsed" />
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="Root.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="Root.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="LabelText.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Checked">
+                                    <VisualState.Setters>
+                                        <Setter Target="Underline.Visibility" Value="Visible" />
+                                        <Setter Target="LabelText.FontWeight" Value="SemiBold" />
+                                        <Setter Target="LabelText.Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="CheckedPointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Target="Underline.Visibility" Value="Visible" />
+                                        <Setter Target="LabelText.FontWeight" Value="SemiBold" />
+                                        <Setter Target="LabelText.Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                                        <Setter Target="Root.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="CheckedPressed">
+                                    <VisualState.Setters>
+                                        <Setter Target="Underline.Visibility" Value="Visible" />
+                                        <Setter Target="LabelText.FontWeight" Value="SemiBold" />
+                                        <Setter Target="LabelText.Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+                                        <Setter Target="Root.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="CheckedDisabled">
+                                    <VisualState.Setters>
+                                        <Setter Target="Underline.Visibility" Value="Visible" />
+                                        <Setter Target="LabelText.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style TargetType="calendar:WinoCalendarTypeSelectorControl">
         <Style.Setters>
             <Setter Property="Template">
@@ -24,43 +106,25 @@
                                     </AppBarButton.Icon>
                                 </AppBarButton>
 
-                                <AppBarSeparator />
-
                                 <AppBarToggleButton
                                     x:Name="PART_DayToggle"
                                     AutomationProperties.AutomationId="PARTDayToggle"
-                                    Foreground="{ThemeResource ApplicationForegroundThemeBrush}">
-                                    <AppBarToggleButton.Icon>
-                                        <controls1:WinoFontIcon FontFamily="{ThemeResource WinoIconFontFamily}" Icon="CalendarDay" />
-                                    </AppBarToggleButton.Icon>
-                                </AppBarToggleButton>
+                                    Style="{StaticResource Win10CalendarViewTabStyle}" />
 
                                 <AppBarToggleButton
                                     x:Name="PART_WeekToggle"
                                     AutomationProperties.AutomationId="PARTWeekToggle"
-                                    Foreground="{ThemeResource ApplicationForegroundThemeBrush}">
-                                    <AppBarToggleButton.Icon>
-                                        <controls1:WinoFontIcon FontFamily="{ThemeResource WinoIconFontFamily}" Icon="CalendarWeek" />
-                                    </AppBarToggleButton.Icon>
-                                </AppBarToggleButton>
+                                    Style="{StaticResource Win10CalendarViewTabStyle}" />
 
                                 <AppBarToggleButton
                                     x:Name="PART_WorkWeekToggle"
                                     AutomationProperties.AutomationId="PARTWorkWeekToggle"
-                                    Foreground="{ThemeResource ApplicationForegroundThemeBrush}">
-                                    <AppBarToggleButton.Icon>
-                                        <controls1:WinoFontIcon FontFamily="{ThemeResource WinoIconFontFamily}" Icon="CalendarWorkWeek" />
-                                    </AppBarToggleButton.Icon>
-                                </AppBarToggleButton>
+                                    Style="{StaticResource Win10CalendarViewTabStyle}" />
 
                                 <AppBarToggleButton
                                     x:Name="PART_MonthToggle"
                                     AutomationProperties.AutomationId="PARTMonthToggle"
-                                    Foreground="{ThemeResource ApplicationForegroundThemeBrush}">
-                                    <AppBarToggleButton.Icon>
-                                        <controls1:WinoFontIcon FontFamily="{ThemeResource WinoIconFontFamily}" Icon="CalendarMonth" />
-                                    </AppBarToggleButton.Icon>
-                                </AppBarToggleButton>
+                                    Style="{StaticResource Win10CalendarViewTabStyle}" />
                             </CommandBar.PrimaryCommands>
                         </CommandBar>
                     </ControlTemplate>

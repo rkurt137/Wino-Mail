@@ -36,15 +36,15 @@ public static class ReaderCommandLayout
 
     public static ReaderCommandLayoutEntry[] CreateDefault() =>
     [
-        new(ReaderCommandAction.PopOut, true),
-        new(ReaderCommandAction.EditorTheme, true),
+        new(ReaderCommandAction.PopOut, false),
+        new(ReaderCommandAction.EditorTheme, false),
         new(ReaderCommandAction.Reply, true),
         new(ReaderCommandAction.ReplyAll, true),
         new(ReaderCommandAction.Forward, true),
         new(ReaderCommandAction.Archive, true),
         new(ReaderCommandAction.Delete, true),
         new(ReaderCommandAction.Flag, true),
-        new(ReaderCommandAction.ReadState, true),
+        new(ReaderCommandAction.ReadState, false),
         new(ReaderCommandAction.ReaderView, false),
         new(ReaderCommandAction.SaveAs, false),
         new(ReaderCommandAction.Print, false),

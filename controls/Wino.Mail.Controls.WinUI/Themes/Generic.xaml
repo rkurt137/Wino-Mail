@@ -387,6 +387,7 @@
     <Style TargetType="local:WinoSearchBar">
         <Setter Property="MinHeight" Value="32" />
         <Setter Property="MinWidth" Value="280" />
+        <Setter Property="CornerRadius" Value="16" />
         <Setter Property="IsTabStop" Value="False" />
         <Setter Property="HistoryItemTemplate" Value="{StaticResource WinoSearchBarHistoryItemTemplate}" />
         <Setter Property="Template">
@@ -399,12 +400,12 @@
                             Background="{ThemeResource WinoSearchBarFieldBackgroundBrush}"
                             BorderBrush="{ThemeResource WinoSearchBarFieldBorderBrush}"
                             BorderThickness="{ThemeResource WinoSearchBarFieldBorderThickness}"
-                            CornerRadius="16">
+                            CornerRadius="{TemplateBinding CornerRadius}">
                             <Grid>
                                 <Border
                                     x:Name="PART_OnlineTint"
                                     Background="{ThemeResource WinoSearchBarOnlineBackgroundBrush}"
-                                    CornerRadius="16"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
                                     IsHitTestVisible="False"
                                     Visibility="Collapsed" />
                                 <!--
@@ -418,14 +419,6 @@
                                     HorizontalAlignment="Left"
                                     Canvas.ZIndex="1"
                                     Orientation="Horizontal">
-                                    <accountIcon:WinoFontIcon
-                                        Margin="0,0,10,0"
-                                        VerticalAlignment="Center"
-                                        AutomationProperties.AccessibilityView="Raw"
-                                        FontSize="14"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Glyph="&#xEA7D;"
-                                        IsHitTestVisible="False" />
                                     <StackPanel
                                         x:Name="PART_HeaderHost"
                                         Margin="-4,0,0,0"
@@ -508,6 +501,15 @@
                                             FontSize="14"
                                             Glyph="&#xE71C;" />
                                     </Button>
+                                    <!--  Search glyph at the trailing end, as Windows 10 Mail drew it.  -->
+                                    <accountIcon:WinoFontIcon
+                                        Margin="6,0,8,0"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.AccessibilityView="Raw"
+                                        FontSize="14"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Glyph="&#xEA7D;"
+                                        IsHitTestVisible="False" />
                                 </StackPanel>
                                 <Border
                                     x:Name="PART_FocusUnderline"
@@ -1469,6 +1471,7 @@
                                     MaxWidth="260"
                                     Margin="4,0,12,0"
                                     VerticalAlignment="Center"
+                                    FlowDirection="LeftToRight"
                                     Foreground="{ThemeResource WinoSynchronizationButtonActiveForegroundBrush}"
                                     Style="{ThemeResource CaptionTextBlockStyle}"
                                     Text="{TemplateBinding Description}"

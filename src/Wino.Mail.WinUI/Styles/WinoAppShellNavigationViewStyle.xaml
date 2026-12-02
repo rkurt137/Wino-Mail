@@ -30,7 +30,8 @@
                             <Grid
                                 x:Name="ButtonHolderGrid"
                                 Grid.Row="1"
-                                Margin="{ThemeResource NavigationViewButtonHolderGridMargin}">
+                                Margin="0"
+                                RequestedTheme="Dark">
                                 <Button
                                     x:Name="NavigationViewBackButton"
                                     Width="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.SmallerPaneToggleButtonWidth}"
@@ -54,8 +55,10 @@
                                 </Button>
                                 <Button
                                     x:Name="TogglePaneButton"
-                                    MinWidth="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.SmallerPaneToggleButtonWidth}"
-                                    HorizontalAlignment="Center"
+                                    Width="{StaticResource Win10PaneCompactWidth}"
+                                    Height="{StaticResource Win10PaneCompactWidth}"
+                                    MinWidth="{StaticResource Win10PaneCompactWidth}"
+                                    HorizontalAlignment="Left"
                                     VerticalAlignment="Top"
                                     AutomationProperties.AutomationId="TogglePaneButton"
                                     AutomationProperties.LandmarkType="Navigation"
@@ -265,11 +268,12 @@
                                 IsPaneOpen="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsPaneOpen, Mode=TwoWay}"
                                 IsTabStop="False"
                                 OpenPaneLength="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.OpenPaneLength}"
-                                PaneBackground="{ThemeResource NavigationViewDefaultPaneBackground}">
+                                PaneBackground="{ThemeResource Win10PaneBackgroundBrush}">
                                 <SplitView.Pane>
                                     <Grid
                                         x:Name="PaneContentGrid"
                                         BorderBrush="{ThemeResource NavigationViewItemSeparatorForeground}"
+                                        RequestedTheme="Dark"
                                         Visibility="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.LeftPaneVisibility}">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto" />
@@ -430,11 +434,11 @@
                                 <SplitView.Content>
                                     <Grid
                                         x:Name="ContentGrid"
-                                        Margin="0,0,-8,-8"
+                                        Margin="0"
                                         Background="{ThemeResource NavigationViewContentBackground}"
                                         BorderBrush="{ThemeResource NavigationViewContentGridBorderBrush}"
-                                        BorderThickness="{ThemeResource NavigationViewContentGridBorderThickness}"
-                                        CornerRadius="{ThemeResource NavigationViewContentGridCornerRadius}">
+                                        BorderThickness="0"
+                                        CornerRadius="0">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto" />
                                             <RowDefinition Height="Auto" />
@@ -517,7 +521,7 @@
                                     <VisualState.Setters>
                                         <!--  Might not need this setter when all the margins/paddings will be adequately set.  -->
                                         <!--  This MinHeight setter is only here to ensure that AutoSuggestBox doesn't draw over ToggleButton.  -->
-                                        <Setter Target="PaneContentGridToggleButtonRow.MinHeight" Value="{StaticResource NavigationViewPaneHeaderRowMinHeight}" />
+                                        <Setter Target="PaneContentGridToggleButtonRow.MinHeight" Value="{StaticResource Win10PaneCompactWidth}" />
                                         <Setter Target="PaneTitlePresenter.Margin" Value="{ThemeResource NavigationViewItemInnerHeaderMargin}" />
                                     </VisualState.Setters>
                                 </VisualState>
@@ -606,7 +610,7 @@
                                     <VisualState.Setters>
                                         <Setter Target="RootSplitView.BorderBrush" Value="Transparent" />
                                         <Setter Target="ShadowCaster.Opacity" Value="0" />
-                                        <Setter Target="RootSplitView.PaneBackground" Value="{ThemeResource NavigationViewExpandedPaneBackground}" />
+                                        <Setter Target="RootSplitView.PaneBackground" Value="{ThemeResource Win10PaneBackgroundBrush}" />
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>

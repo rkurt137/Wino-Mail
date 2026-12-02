@@ -77,12 +77,13 @@
                 <accountIcon:WinoAccountIcon
                     Account="{x:Bind winuiHelpers:XamlHelpers.GetAccountIconInfo(Account), Mode=OneWay}"
                     IconSize="22"
-                    ProviderIconSize="16" />
+                    ProviderIconSize="16"
+                    Visibility="{x:Bind winuiHelpers:Win10PaneState.Current.CompactOnlyVisibility, Mode=OneWay}" />
             </muxc:NavigationViewItem.Icon>
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(UnreadItemCount), Mode=OneWay}"
                     Value="{x:Bind UnreadItemCount, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -93,9 +94,9 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock
+                        FontSize="15"
                         FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetFontWeightByChildSelectedState(IsSelected), Mode=OneWay}"
                         MaxLines="1"
-                        Style="{StaticResource BodyTextBlockStyle}"
                         Text="{x:Bind AccountName, Mode=OneWay}"
                         TextTrimming="CharacterEllipsis" />
                     <TextBlock
@@ -164,8 +165,8 @@
             </muxc:NavigationViewItem.Icon>
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(UnreadItemCount), Mode=OneWay}"
                     Value="{x:Bind UnreadItemCount, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -254,12 +255,12 @@
             DataContext="{x:Bind}"
             SelectsOnInvoked="False">
             <muxc:NavigationViewItem.Icon>
-                <coreControls:WinoFontIcon FontFamily="{ThemeResource WinoIconFontFamily}" Icon="NewMail" />
+                <FontIcon FontFamily="{StaticResource Win10IconFontFamily}" Glyph="&#xE710;" />
             </muxc:NavigationViewItem.Icon>
             <TextBlock
                 Margin="0"
                 VerticalAlignment="Center"
-                Style="{StaticResource BodyStrongTextBlockStyle}"
+                FontSize="15"
                 Text="{x:Bind domain:Translator.MenuNewMail}" />
         </coreControls:WinoNavigationViewItem>
     </DataTemplate>
@@ -288,13 +289,16 @@
                 <animations:ScaleAnimation Duration="0:0:0.5" />
             </animations:Implicit.Animations>
             <coreControls:WinoNavigationViewItem.Icon>
-                <coreControls:WinoFontIcon FontFamily="{ThemeResource WinoIconFontFamily}" Icon="{x:Bind winuiHelpers:XamlHelpers.GetFolderGlyph(Parameter.SpecialFolderType, Parameter.Scope, Parameter.IsContainer, Parameter.IsSharedOwnerNode)}" />
+                <coreControls:WinoFontIcon
+                    FontFamily="{ThemeResource WinoIconFontFamily}"
+                    Icon="{x:Bind winuiHelpers:XamlHelpers.GetFolderGlyph(Parameter.SpecialFolderType, Parameter.Scope, Parameter.IsContainer, Parameter.IsSharedOwnerNode)}"
+                    Visibility="{x:Bind winuiHelpers:Win10PaneState.Current.CompactOnlyVisibility, Mode=OneWay}" />
             </coreControls:WinoNavigationViewItem.Icon>
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
                     x:Name="FolderInfoBadge"
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(UnreadItemCount), Mode=OneWay}"
                     Value="{x:Bind UnreadItemCount, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -324,8 +328,8 @@
                         x:Name="NormalTitle"
                         VerticalAlignment="Center"
                         x:Load="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolConverter(HasTextColor)}"
+                        FontSize="15"
                         FontWeight="{x:Bind winuiHelpers:XamlHelpers.GetFontWeightBySyncState(IsSelected), Mode=OneWay}"
-                        Style="{StaticResource BodyTextBlockStyle}"
                         Text="{x:Bind FolderName, Mode=OneWay}"
                         TextWrapping="WrapWholeWords" />
                 </Grid>
@@ -351,8 +355,8 @@
             </muxc:NavigationViewItem.Icon>
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(UnreadItemCount), Mode=OneWay}"
                     Value="{x:Bind UnreadItemCount, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -386,8 +390,8 @@
             </muxc:NavigationViewItem.Icon>
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(UnreadItemCount), Mode=OneWay}"
                     Value="{x:Bind UnreadItemCount, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -447,8 +451,8 @@
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
                     x:Name="FolderInfoBadge"
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(UnreadItemCount), Mode=OneWay}"
                     Value="{x:Bind UnreadItemCount, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -524,8 +528,8 @@
             </muxc:NavigationViewItem.Icon>
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="Collapsed"
                     Value="{x:Bind UnreadItemCount, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -567,8 +571,8 @@
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
                     x:Name="FolderInfoBadge"
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(UnreadItemCount), Mode=OneWay}"
                     Value="{x:Bind UnreadItemCount, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -637,12 +641,23 @@
                 HorizontalAlignment="Stretch"
                 behaviors:CalendarViewRangeBehavior.Client="{x:Bind Parameter, Mode=OneTime}"
                 AutomationProperties.AutomationId="VisibleDateRangeCalendarView"
+                Background="Transparent"
+                BorderThickness="0"
+                CalendarItemBackground="Transparent"
+                CalendarItemBorderBrush="Transparent"
+                CalendarItemCornerRadius="0"
+                CornerRadius="0"
                 ExpansionAutomationName="{x:Bind ExpansionAutomationName, Mode=OneWay}"
                 ExpansionGlyph="{x:Bind ExpansionGlyph, Mode=OneWay}"
                 ExpansionToolTip="{x:Bind ExpansionToolTip, Mode=OneWay}"
                 IsPaneExpanded="{x:Bind IsCalendarExpanded, Mode=TwoWay}"
+                OutOfScopeBackground="Transparent"
+                SelectedBorderBrush="Transparent"
+                SelectedHoverBorderBrush="{ThemeResource Win10PaneHoverBrush}"
                 SelectionMode="Multiple"
-                Style="{StaticResource WinoCalendarViewStyle}" />
+                Style="{StaticResource WinoCalendarViewStyle}"
+                TodayBackground="#FFFFFF"
+                TodayForeground="{ThemeResource Win10PaneBackgroundBrush}" />
         </muxc:NavigationViewItem>
     </DataTemplate>
 
@@ -659,6 +674,16 @@
                 AutomationProperties.AutomationId="AccountCalendarGroupExpander"
                 AutomationProperties.Name="{x:Bind winuiHelpers:XamlHelpers.GetCalendarsForAccountAutomationName(Parameter.Account.Name), Mode=OneWay}"
                 IsExpanded="{x:Bind Parameter.IsExpanded, Mode=TwoWay}">
+                <muxc:Expander.Resources>
+                    <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="Transparent" />
+                    <SolidColorBrush x:Key="ExpanderContentBackground" Color="Transparent" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBorderPointerOverBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBorderPressedBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#1AFFFFFF" />
+                    <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="#26FFFFFF" />
+                </muxc:Expander.Resources>
                 <muxc:Expander.Header>
                     <Grid ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
@@ -921,8 +946,8 @@
             ToolTipService.ToolTip="{x:Bind Name, Mode=OneWay}">
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(Count), Mode=OneWay}"
                     Value="{x:Bind Count, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -1001,8 +1026,8 @@
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
                     AutomationProperties.AutomationId="ToDoMyDayViewCount"
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(Count), Mode=OneWay}"
                     Value="{x:Bind Count, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -1023,8 +1048,8 @@
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
                     AutomationProperties.AutomationId="ToDoPlannedViewCount"
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(Count), Mode=OneWay}"
                     Value="{x:Bind Count, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -1045,8 +1070,8 @@
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
                     AutomationProperties.AutomationId="ToDoImportantViewCount"
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(Count), Mode=OneWay}"
                     Value="{x:Bind Count, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -1067,8 +1092,8 @@
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
                     AutomationProperties.AutomationId="ToDoFlaggedMailViewCount"
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(Count), Mode=OneWay}"
                     Value="{x:Bind Count, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
@@ -1130,16 +1155,56 @@
             <muxc:NavigationViewItem.InfoBadge>
                 <muxc:InfoBadge
                     AutomationProperties.AutomationId="ToDoListItemCount"
-                    Background="{ThemeResource AccentFillColorDefaultBrush}"
-                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Background="Transparent"
+                    Foreground="{ThemeResource Win10PaneBadgeForegroundBrush}"
                     Visibility="{x:Bind winuiHelpers:XamlHelpers.CountToVisibilityConverter(Count), Mode=OneWay}"
                     Value="{x:Bind Count, Mode=OneWay}" />
             </muxc:NavigationViewItem.InfoBadge>
         </coreControls:WinoNavigationViewItem>
     </DataTemplate>
 
+    <!--
+        The separator that opens the mail folder area is drawn as Windows 10 Mail's "Folders" caption. Captions are not interactive: no hover wash, no focus stop.
+    -->
     <DataTemplate x:Key="SeperatorTemplate">
         <muxc:NavigationViewItemSeparator Margin="-20,0" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="Win10FoldersCaptionTemplate" x:DataType="menuitems:FolderAreaSeperatorItem">
+        <muxc:NavigationViewItem
+            Margin="0,12,0,0"
+            AutomationProperties.AccessibilityView="Raw"
+            IsHitTestVisible="False"
+            IsTabStop="False"
+            SelectsOnInvoked="False">
+            <muxc:NavigationViewItem.Icon>
+                <coreControls:WinoFontIcon FontFamily="{ThemeResource WinoIconFontFamily}" Icon="Folder" />
+            </muxc:NavigationViewItem.Icon>
+            <TextBlock
+                VerticalAlignment="Center"
+                AutomationProperties.HeadingLevel="Level2"
+                FontSize="15"
+                Text="{x:Bind domain:Translator.MenuSection_Folders}" />
+        </muxc:NavigationViewItem>
+    </DataTemplate>
+
+    <!--  Windows 10 Mail's "Accounts" caption above the account rows.  -->
+    <DataTemplate x:Key="Win10AccountsHeaderTemplate" x:DataType="menuitems:ShellSectionHeaderMenuItem">
+        <muxc:NavigationViewItem
+            Margin="0,12,0,0"
+            AutomationProperties.AccessibilityView="Raw"
+            IsHitTestVisible="False"
+            IsTabStop="False"
+            SelectsOnInvoked="False">
+            <muxc:NavigationViewItem.Icon>
+                <coreControls:WinoFontIcon FontFamily="{ThemeResource WinoIconFontFamily}" Icon="Person" />
+            </muxc:NavigationViewItem.Icon>
+            <TextBlock
+                VerticalAlignment="Center"
+                AutomationProperties.HeadingLevel="Level2"
+                FontSize="15"
+                Text="{x:Bind Title, Mode=OneTime}" />
+        </muxc:NavigationViewItem>
     </DataTemplate>
 
     <DataTemplate x:Key="SettingsShellPageItemTemplate" x:DataType="menuitems:SettingsShellPageMenuItem">

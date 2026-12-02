@@ -1,0 +1,327 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Windows 10 Mail's Settings: a 340px flyout on the right, below the title bar, over the app.
+    The list opens Wino's settings pages; Personalization is edited right here.
+-->
+<UserControl
+    x:Class="Wino.Mail.WinUI.Controls.Win10SettingsFlyout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:commonData="using:Wino.Mail.ViewModels.Common.Data"
+    xmlns:domain="using:Wino.Core.Domain"
+    xmlns:local="using:Wino.Mail.WinUI.Controls"
+    xmlns:personalization="using:Wino.Core.Domain.Models.Personalization"
+    Width="{StaticResource Win10SettingsFlyoutWidth}"
+    HorizontalAlignment="Right"
+    VerticalAlignment="Stretch"
+    IsTabStop="False">
+    <UserControl.Resources>
+        <Style x:Key="Win10FlyoutIconButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="40" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style x:Key="Win10FlyoutListButtonStyle" TargetType="Button">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="20,11" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style x:Key="Win10FlyoutSectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid
+        x:Name="FlyoutRoot"
+        Background="{ThemeResource Win10SettingsFlyoutBackgroundBrush}"
+        BorderBrush="{ThemeResource Win10DividerBrush}"
+        BorderThickness="1,0,0,0"
+        Translation="0,0,32">
+        <Grid.Shadow>
+            <ThemeShadow />
+        </Grid.Shadow>
+
+        <!--  Section list  -->
+        <Grid x:Name="ListPanel">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Padding="20,14,8,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    AutomationProperties.HeadingLevel="Level1"
+                    FontSize="20"
+                    Text="{x:Bind domain:Translator.Win10Settings_Title}" />
+                <Button
+                    Grid.Column="1"
+                    AutomationProperties.AutomationId="Win10SettingsClose"
+                    AutomationProperties.Name="{x:Bind domain:Translator.Win10Settings_Close}"
+                    Click="CloseClicked"
+                    Style="{StaticResource Win10FlyoutIconButtonStyle}"
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Win10Settings_Close}">
+                    <FontIcon
+                        FontFamily="{StaticResource Win10IconFontFamily}"
+                        FontSize="12"
+                        Glyph="&#xE8BB;" />
+                </Button>
+            </Grid>
+            <ScrollViewer Grid.Row="1">
+                <StackPanel>
+                    <Button
+                        AutomationProperties.AutomationId="Win10SettingsManageAccounts"
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_ManageAccounts}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="ManageAccountsPage" />
+                    <Button
+                        AutomationProperties.AutomationId="Win10SettingsPersonalization"
+                        Click="PersonalizationClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_Personalization}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_AutomaticReplies}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="MailPreferencesPage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_FocusedInbox}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="MailPreferencesPage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_MessageList}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="MessageListPage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_ReadingPane}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="ReadComposePanePage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_Signature}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="SignatureAndEncryptionPage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_DefaultFont}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="ReadComposePanePage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_Notifications}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="NotificationSettingsPage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_EmailSecurity}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="PrivacySecurityPage" />
+                    <Button
+                        Click="WhatsNewClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_WhatsNew}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_Help}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="AboutPage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_TrustCenter}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="PrivacySecurityPage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_Feedback}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="AboutPage" />
+                    <Button
+                        Click="SectionClicked"
+                        Content="{x:Bind domain:Translator.Win10Settings_About}"
+                        Style="{StaticResource Win10FlyoutListButtonStyle}"
+                        Tag="AboutPage" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!--  Personalization  -->
+        <Grid x:Name="PersonalizationPanel" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Padding="8,10,8,8" ColumnSpacing="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    AutomationProperties.AutomationId="Win10SettingsBack"
+                    AutomationProperties.Name="{x:Bind domain:Translator.Win10Settings_Back}"
+                    Click="BackClicked"
+                    Style="{StaticResource Win10FlyoutIconButtonStyle}"
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Win10Settings_Back}">
+                    <FontIcon
+                        FontFamily="{StaticResource Win10IconFontFamily}"
+                        FontSize="16"
+                        Glyph="&#xE72B;" />
+                </Button>
+                <TextBlock
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    AutomationProperties.HeadingLevel="Level1"
+                    FontSize="20"
+                    Text="{x:Bind domain:Translator.Win10Settings_Personalization}" />
+                <Button
+                    Grid.Column="2"
+                    AutomationProperties.Name="{x:Bind domain:Translator.Win10Settings_Close}"
+                    Click="CloseClicked"
+                    Style="{StaticResource Win10FlyoutIconButtonStyle}"
+                    ToolTipService.ToolTip="{x:Bind domain:Translator.Win10Settings_Close}">
+                    <FontIcon
+                        FontFamily="{StaticResource Win10IconFontFamily}"
+                        FontSize="12"
+                        Glyph="&#xE8BB;" />
+                </Button>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1">
+                <StackPanel Padding="20,4,20,28" Spacing="22">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Win10FlyoutSectionHeaderStyle}" Text="{x:Bind domain:Translator.Win10Settings_Colors}" />
+                        <GridView
+                            x:Name="AccentGrid"
+                            AutomationProperties.AutomationId="Win10SettingsAccentGrid"
+                            AutomationProperties.Name="{x:Bind domain:Translator.Win10Settings_Colors}"
+                            IsItemClickEnabled="False"
+                            SelectionMode="Single">
+                            <GridView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ItemsWrapGrid MaximumRowsOrColumns="6" Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </GridView.ItemsPanel>
+                            <GridView.ItemContainerStyle>
+                                <Style BasedOn="{StaticResource DefaultGridViewItemStyle}" TargetType="GridViewItem">
+                                    <Setter Property="Margin" Value="0,0,4,4" />
+                                    <Setter Property="MinWidth" Value="40" />
+                                    <Setter Property="MinHeight" Value="40" />
+                                </Style>
+                            </GridView.ItemContainerStyle>
+                            <GridView.ItemTemplate>
+                                <DataTemplate x:DataType="commonData:AppColorViewModel">
+                                    <Border
+                                        Width="40"
+                                        Height="40"
+                                        AutomationProperties.Name="{x:Bind DisplayName}"
+                                        Background="{x:Bind Hex}" />
+                                </DataTemplate>
+                            </GridView.ItemTemplate>
+                        </GridView>
+                        <CheckBox
+                            x:Name="UseWindowsAccentCheckBox"
+                            Margin="0,6,0,0"
+                            Click="UseWindowsAccentClicked"
+                            Content="{x:Bind domain:Translator.Win10Settings_UseWindowsAccent}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="10">
+                        <TextBlock Style="{StaticResource Win10FlyoutSectionHeaderStyle}" Text="{x:Bind domain:Translator.Win10Settings_Background}" />
+                        <GridView
+                            x:Name="BackgroundGrid"
+                            AutomationProperties.AutomationId="Win10SettingsBackgroundGrid"
+                            AutomationProperties.Name="{x:Bind domain:Translator.Win10Settings_Background}"
+                            SelectionChanged="BackgroundSelectionChanged"
+                            SelectionMode="Single">
+                            <GridView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ItemsWrapGrid MaximumRowsOrColumns="3" Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </GridView.ItemsPanel>
+                            <GridView.ItemContainerStyle>
+                                <Style BasedOn="{StaticResource DefaultGridViewItemStyle}" TargetType="GridViewItem">
+                                    <Setter Property="Margin" Value="0,0,8,8" />
+                                </Style>
+                            </GridView.ItemContainerStyle>
+                            <GridView.ItemTemplate>
+                                <DataTemplate x:DataType="personalization:AppThemeBase">
+                                    <Grid
+                                        Width="88"
+                                        Height="56"
+                                        AutomationProperties.Name="{x:Bind ThemeName}"
+                                        Background="{ThemeResource Win10ContentBackgroundBrush}"
+                                        BorderBrush="{ThemeResource Win10DividerBrush}"
+                                        BorderThickness="1">
+                                        <Image Source="{x:Bind local:Win10SettingsFlyout.GetBackgroundThumbnail(ThemeName, PreviewImage)}" Stretch="UniformToFill" />
+                                    </Grid>
+                                </DataTemplate>
+                            </GridView.ItemTemplate>
+                        </GridView>
+                        <Button
+                            MinWidth="120"
+                            Click="BrowseClicked"
+                            Content="{x:Bind domain:Translator.Win10Settings_Browse}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock Style="{StaticResource Win10FlyoutSectionHeaderStyle}" Text="{x:Bind domain:Translator.Win10Settings_ChooseMode}" />
+                        <RadioButton
+                            x:Name="LightModeRadio"
+                            Checked="ModeChecked"
+                            Content="{x:Bind domain:Translator.Win10Settings_LightMode}"
+                            GroupName="Win10Mode"
+                            Tag="Light" />
+                        <RadioButton
+                            x:Name="DarkModeRadio"
+                            Checked="ModeChecked"
+                            Content="{x:Bind domain:Translator.Win10Settings_DarkMode}"
+                            GroupName="Win10Mode"
+                            Tag="Dark" />
+                        <RadioButton
+                            x:Name="WindowsModeRadio"
+                            Checked="ModeChecked"
+                            Content="{x:Bind domain:Translator.Win10Settings_WindowsMode}"
+                            GroupName="Win10Mode"
+                            Tag="Default" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock Style="{StaticResource Win10FlyoutSectionHeaderStyle}" Text="{x:Bind domain:Translator.Win10Settings_Spacing}" />
+                        <RadioButton
+                            x:Name="SpaciousRadio"
+                            Checked="SpacingChecked"
+                            Content="{x:Bind domain:Translator.Win10Settings_Spacious}"
+                            GroupName="Win10Spacing"
+                            Tag="Spacious" />
+                        <RadioButton
+                            x:Name="MediumRadio"
+                            Checked="SpacingChecked"
+                            Content="{x:Bind domain:Translator.Win10Settings_Medium}"
+                            GroupName="Win10Spacing"
+                            Tag="Medium" />
+                        <RadioButton
+                            x:Name="CompactRadio"
+                            Checked="SpacingChecked"
+                            Content="{x:Bind domain:Translator.Win10Settings_Compact}"
+                            GroupName="Win10Spacing"
+                            Tag="Compact" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

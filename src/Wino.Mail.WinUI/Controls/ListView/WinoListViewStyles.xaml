@@ -29,7 +29,7 @@
                                 RightItemsMode="Execute">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="0" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
 
@@ -37,13 +37,15 @@
                                         x:Name="RootGrid"
                                         Grid.ColumnSpan="2"
                                         Background="{ThemeResource ListViewItemBackground}"
+                                        BorderBrush="{ThemeResource Win10DividerBrush}"
+                                        BorderThickness="0,0,0,1"
                                         CornerRadius="{ThemeResource ControlCornerRadius}" />
                                     <Border
                                         x:Name="SelectionIndicator"
                                         Width="4"
                                         Margin="0,16"
                                         HorizontalAlignment="Center"
-                                        Background="{ThemeResource ListViewItemSelectionIndicatorBrush}"
+                                        Background="Transparent"
                                         CornerRadius="4"
                                         Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsSelected, Mode=OneWay}" />
 
@@ -88,13 +90,13 @@
                                         </VisualState>
                                         <VisualState x:Name="Selected">
                                             <VisualState.Setters>
-                                                <Setter Target="RootGrid.Background" Value="{ThemeResource ListViewItemBackgroundSelected}" />
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource Win10SelectedRowBrush}" />
                                                 <Setter Target="ThreadContent.Foreground" Value="{ThemeResource ListViewItemForegroundSelected}" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="PointerOverSelected">
                                             <VisualState.Setters>
-                                                <Setter Target="RootGrid.Background" Value="{ThemeResource ListViewItemBackgroundSelectedPointerOver}" />
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource Win10SelectedRowBrush}" />
                                                 <Setter Target="ThreadContent.Foreground" Value="{ThemeResource ListViewItemForegroundSelected}" />
                                             </VisualState.Setters>
                                         </VisualState>
@@ -134,26 +136,28 @@
                                 RightItemsMode="Execute">
                                 <Grid
                                     x:Name="RootGrid"
-                                    Margin="0,2"
-                                    Padding="-2,0,0,0"
+                                    Margin="0"
+                                    Padding="0"
                                     Background="{ThemeResource ListViewItemBackground}"
+                                    BorderBrush="{ThemeResource Win10DividerBrush}"
+                                    BorderThickness="0,0,0,1"
                                     CornerRadius="{ThemeResource ControlCornerRadius}">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="0" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
 
                                     <Grid
                                         x:Name="SelectionBackground"
                                         Grid.ColumnSpan="2"
-                                        Background="{ThemeResource ListViewItemBackgroundSelected}"
+                                        Background="{ThemeResource Win10SelectedRowBrush}"
                                         Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsSelected, Mode=OneWay}" />
                                     <Border
                                         x:Name="SelectionIndicator"
                                         Width="4"
                                         Margin="0,16"
                                         HorizontalAlignment="Center"
-                                        Background="{ThemeResource ListViewItemSelectionIndicatorBrush}"
+                                        Background="Transparent"
                                         CornerRadius="4"
                                         Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsSelected, Mode=OneWay}" />
 
@@ -229,7 +233,7 @@
                         <ControlTemplate TargetType="mailControls:WinoMailListViewItem">
                             <Grid>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="0" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
 
@@ -237,13 +241,15 @@
                                     x:Name="RootGrid"
                                     Grid.ColumnSpan="2"
                                     Background="{ThemeResource ListViewItemBackground}"
+                                    BorderBrush="{ThemeResource Win10DividerBrush}"
+                                    BorderThickness="0,0,0,1"
                                     CornerRadius="{ThemeResource ControlCornerRadius}" />
                                 <Border
                                     x:Name="SelectionIndicator"
                                     Width="4"
                                     Margin="0,16"
                                     HorizontalAlignment="Center"
-                                    Background="{ThemeResource ListViewItemSelectionIndicatorBrush}"
+                                    Background="Transparent"
                                     CornerRadius="4"
                                     Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsSelected, Mode=OneWay}" />
 
@@ -285,13 +291,13 @@
                                         </VisualState>
                                         <VisualState x:Name="Selected">
                                             <VisualState.Setters>
-                                                <Setter Target="RootGrid.Background" Value="{ThemeResource ListViewItemBackgroundSelected}" />
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource Win10SelectedRowBrush}" />
                                                 <Setter Target="ThreadContent.Foreground" Value="{ThemeResource ListViewItemForegroundSelected}" />
                                             </VisualState.Setters>
                                         </VisualState>
                                         <VisualState x:Name="PointerOverSelected">
                                             <VisualState.Setters>
-                                                <Setter Target="RootGrid.Background" Value="{ThemeResource ListViewItemBackgroundSelectedPointerOver}" />
+                                                <Setter Target="RootGrid.Background" Value="{ThemeResource Win10SelectedRowBrush}" />
                                                 <Setter Target="ThreadContent.Foreground" Value="{ThemeResource ListViewItemForegroundSelected}" />
                                             </VisualState.Setters>
                                         </VisualState>
@@ -323,26 +329,28 @@
                         <ControlTemplate TargetType="mailControls:WinoMailListViewItem">
                             <Grid
                                 x:Name="RootGrid"
-                                Margin="0,2"
-                                Padding="-2,0,0,0"
+                                Margin="0"
+                                Padding="0"
                                 Background="{ThemeResource ListViewItemBackground}"
+                                BorderBrush="{ThemeResource Win10DividerBrush}"
+                                BorderThickness="0,0,0,1"
                                 CornerRadius="{ThemeResource ControlCornerRadius}">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="0" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
 
                                 <Grid
                                     x:Name="SelectionBackground"
                                     Grid.ColumnSpan="2"
-                                    Background="{ThemeResource ListViewItemBackgroundSelected}"
+                                    Background="{ThemeResource Win10SelectedRowBrush}"
                                     Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsSelected, Mode=OneWay}" />
                                 <Border
                                     x:Name="SelectionIndicator"
                                     Width="4"
                                     Margin="0,16"
                                     HorizontalAlignment="Center"
-                                    Background="{ThemeResource ListViewItemSelectionIndicatorBrush}"
+                                    Background="Transparent"
                                     CornerRadius="4"
                                     Visibility="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=IsSelected, Mode=OneWay}" />
 

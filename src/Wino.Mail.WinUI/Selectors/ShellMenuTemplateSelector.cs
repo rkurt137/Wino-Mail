@@ -19,6 +19,8 @@ public sealed partial class ShellMenuTemplateSelector : DataTemplateSelector
 {
     public DataTemplate? SeperatorTemplate { get; set; }
     public DataTemplate? ShellSectionHeaderTemplate { get; set; }
+    public DataTemplate? Win10AccountsHeaderTemplate { get; set; }
+    public DataTemplate? Win10FoldersCaptionTemplate { get; set; }
     public DataTemplate? RatingItemTemplate { get; set; }
     public DataTemplate? SettingsShellSectionItemTemplate { get; set; }
     public DataTemplate? SettingsShellGroupItemTemplate { get; set; }
@@ -62,8 +64,10 @@ public sealed partial class ShellMenuTemplateSelector : DataTemplateSelector
     private DataTemplate? GetTemplate(object item) => item switch
     {
         // Shared
+        FolderAreaSeperatorItem when Win10FoldersCaptionTemplate != null => Win10FoldersCaptionTemplate,
         SeperatorItem => SeperatorTemplate,
         AccountGroupMenuItem => AccountGroupTemplate,
+        ShellSectionHeaderMenuItem header when header.Title == Translator.MenuSection_Accounts && Win10AccountsHeaderTemplate != null => Win10AccountsHeaderTemplate,
         ShellSectionHeaderMenuItem => ShellSectionHeaderTemplate,
         RateMenuItem => RatingItemTemplate,
 
