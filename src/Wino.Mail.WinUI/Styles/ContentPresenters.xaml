@@ -24,13 +24,13 @@
     <DataTemplate x:Key="AttachmentSymbolControlTemplate">
         <Viewbox
             x:Name="AttachmentSymbol"
-            Width="14"
-            Height="14"
+            Width="12"
+            Height="12"
             HorizontalAlignment="Center"
             VerticalAlignment="Center">
             <controls:WinoFontIcon
                 FontFamily="{ThemeResource WinoIconFontFamily}"
-                Foreground="{ThemeResource AttachmentBrush}"
+                Foreground="{ThemeResource Win10SecondaryTextBrush}"
                 Icon="Attachment" />
         </Viewbox>
     </DataTemplate>

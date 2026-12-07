@@ -303,8 +303,16 @@
                         Orientation="Horizontal"
                         Spacing="8">
                         <TextBlock
-                            Opacity="0.7"
-                            Style="{StaticResource CaptionTextBlockStyle}"
+                            x:Name="ReadTimeTextBlock"
+                            x:Load="{x:Bind IsRead, Mode=OneWay}"
+                            FontSize="12"
+                            Foreground="{ThemeResource Win10SecondaryTextBrush}"
+                            Text="{x:Bind winuiHelpers:XamlHelpers.GetMailItemDisplaySummaryForListing(IsDraft, CreationDate, winuiHelpers:XamlHelpers.CurrentMailTimeFormatPreference), Mode=OneWay}" />
+                        <TextBlock
+                            x:Name="UnreadTimeTextBlock"
+                            x:Load="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolConverter(IsRead), Mode=OneWay}"
+                            FontSize="12"
+                            Foreground="{ThemeResource MailListUnreadSubjectBrush}"
                             Text="{x:Bind winuiHelpers:XamlHelpers.GetMailItemDisplaySummaryForListing(IsDraft, CreationDate, winuiHelpers:XamlHelpers.CurrentMailTimeFormatPreference), Mode=OneWay}" />
                         <Ellipse
                             Width="6"
@@ -464,8 +472,16 @@
                         Orientation="Horizontal"
                         Spacing="8">
                         <TextBlock
-                            Opacity="0.7"
-                            Style="{StaticResource CaptionTextBlockStyle}"
+                            x:Name="ReadTimeTextBlock"
+                            x:Load="{x:Bind IsRead, Mode=OneWay}"
+                            FontSize="12"
+                            Foreground="{ThemeResource Win10SecondaryTextBrush}"
+                            Text="{x:Bind winuiHelpers:XamlHelpers.GetMailItemDisplaySummaryForListing(IsDraft, CreationDate, winuiHelpers:XamlHelpers.CurrentMailTimeFormatPreference), Mode=OneWay}" />
+                        <TextBlock
+                            x:Name="UnreadTimeTextBlock"
+                            x:Load="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolConverter(IsRead), Mode=OneWay}"
+                            FontSize="12"
+                            Foreground="{ThemeResource MailListUnreadSubjectBrush}"
                             Text="{x:Bind winuiHelpers:XamlHelpers.GetMailItemDisplaySummaryForListing(IsDraft, CreationDate, winuiHelpers:XamlHelpers.CurrentMailTimeFormatPreference), Mode=OneWay}" />
                         <Ellipse
                             Width="6"
@@ -656,8 +672,16 @@
                         Orientation="Horizontal"
                         Spacing="8">
                         <TextBlock
-                            Opacity="0.7"
-                            Style="{StaticResource CaptionTextBlockStyle}"
+                            x:Name="ReadTimeTextBlock"
+                            x:Load="{x:Bind IsRead, Mode=OneWay}"
+                            FontSize="12"
+                            Foreground="{ThemeResource Win10SecondaryTextBrush}"
+                            Text="{x:Bind winuiHelpers:XamlHelpers.GetMailItemDisplaySummaryForListing(IsDraft, CreationDate, winuiHelpers:XamlHelpers.CurrentMailTimeFormatPreference), Mode=OneWay}" />
+                        <TextBlock
+                            x:Name="UnreadTimeTextBlock"
+                            x:Load="{x:Bind winuiHelpers:XamlHelpers.ReverseBoolConverter(IsRead), Mode=OneWay}"
+                            FontSize="12"
+                            Foreground="{ThemeResource MailListUnreadSubjectBrush}"
                             Text="{x:Bind winuiHelpers:XamlHelpers.GetMailItemDisplaySummaryForListing(IsDraft, CreationDate, winuiHelpers:XamlHelpers.CurrentMailTimeFormatPreference), Mode=OneWay}" />
                         <Ellipse
                             Width="6"

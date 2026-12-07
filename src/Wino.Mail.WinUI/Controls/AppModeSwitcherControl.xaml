@@ -20,29 +20,29 @@
             <modeSwitcher:WinoModeSwitcherItem
                 x:Name="MailModeItem"
                 AutomationId="AppModeSwitcherMail"
-                Glyph="&#xE0A4;"
-                SelectedGlyph="&#xE0AA;" />
+                Glyph="&#xE715;"
+                SelectedGlyph="&#xE715;" />
             <modeSwitcher:WinoModeSwitcherItem
                 x:Name="CalendarModeItem"
                 AutomationId="AppModeSwitcherCalendar"
-                Glyph="&#xE912;"
-                SelectedGlyph="&#xE0AB;" />
+                Glyph="&#xE787;"
+                SelectedGlyph="&#xE787;" />
             <modeSwitcher:WinoModeSwitcherItem
                 x:Name="ContactsModeItem"
                 AutomationId="AppModeSwitcherContacts"
-                Glyph="&#xF007;"
-                SelectedGlyph="&#xE0AC;" />
+                Glyph="&#xE716;"
+                SelectedGlyph="&#xE716;" />
             <modeSwitcher:WinoModeSwitcherItem
                 x:Name="ToDoModeItem"
                 AutomationId="AppModeSwitcherToDo"
-                Glyph="&#xE00C;"
-                SelectedGlyph="&#xE0AD;" />
+                Glyph="&#xE73E;"
+                SelectedGlyph="&#xE73E;" />
             <modeSwitcher:WinoModeSwitcherItem
                 x:Name="SettingsModeItem"
                 AutomationId="AppModeSwitcherSettings"
-                Glyph="&#xE050;"
+                Glyph="&#xE713;"
                 IsPinned="True"
-                SelectedGlyph="&#xE0AE;" />
+                SelectedGlyph="&#xE713;" />
         </modeSwitcher:WinoModeSwitcher.Items>
     </modeSwitcher:WinoModeSwitcher>
 </UserControl>

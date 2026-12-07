@@ -13,7 +13,6 @@ using Microsoft.UI.Xaml.Media.Animation;
 using Windows.Foundation;
 using Windows.System;
 using Windows.UI.ViewManagement;
-using Wino.Mail.Controls.AccountIcon;
 using WinRT;
 
 namespace Wino.Mail.Controls.ModeSwitcher;
@@ -148,7 +147,7 @@ public sealed partial class WinoModeSwitcher : UserControl
     [DynamicWindowsRuntimeCast(typeof(Style))]
     private ItemView CreateView(WinoModeSwitcherItem item)
     {
-        var icon = new WinoFontIcon { FontSize = 16 };
+        var icon = new FontIcon { FontSize = 16, FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Segoe MDL2 Assets") };
 
         var button = new ToggleButton
         {
@@ -270,7 +269,7 @@ public sealed partial class WinoModeSwitcher : UserControl
 
         var unpinned = _views.Where(view => view.Item.IsVisible && !view.Item.IsPinned).ToList();
         var pinned = _views.Where(view => view.Item.IsVisible && view.Item.IsPinned).ToList();
-        var showDivider = unpinned.Count > 0 && pinned.Count > 0;
+        var showDivider = false;
 
         ItemsPanel.ColumnDefinitions.Clear();
         ItemsPanel.RowDefinitions.Clear();
@@ -339,18 +338,11 @@ public sealed partial class WinoModeSwitcher : UserControl
         }
         else
         {
-            AddDefinition(isVertical, isPinned ? GridLength.Auto : new GridLength(1, GridUnitType.Star));
+            // Windows 10 Mail: evenly spaced 48px squares, Settings included.
+            AddDefinition(isVertical, new GridLength(1, GridUnitType.Star));
             button.Height = HorizontalItemHeight;
-            button.HorizontalAlignment = HorizontalAlignment.Stretch;
-
-            if (isPinned)
-            {
-                button.Width = PinnedItemWidth;
-            }
-            else
-            {
-                button.ClearValue(WidthProperty);
-            }
+            button.Width = PinnedItemWidth;
+            button.HorizontalAlignment = HorizontalAlignment.Center;
         }
 
         PlaceElement(button, slot, isVertical);
@@ -597,7 +589,7 @@ public sealed partial class WinoModeSwitcher : UserControl
         // shell window is created.
     }
 
-    private void PlayGlyphPop(WinoFontIcon icon)
+    private void PlayGlyphPop(FontIcon icon)
     {
         if (icon.ActualWidth <= 0 || icon.ActualHeight <= 0)
             return;
@@ -623,13 +615,13 @@ public sealed partial class WinoModeSwitcher : UserControl
 
     #endregion
 
-    private sealed class ItemView(WinoModeSwitcherItem item, ToggleButton button, WinoFontIcon icon)
+    private sealed class ItemView(WinoModeSwitcherItem item, ToggleButton button, FontIcon icon)
     {
         public WinoModeSwitcherItem Item { get; } = item;
 
         public ToggleButton Button { get; } = button;
 
-        public WinoFontIcon Icon { get; } = icon;
+        public FontIcon Icon { get; } = icon;
 
         public long[] CallbackTokens { get; init; } = [];
     }

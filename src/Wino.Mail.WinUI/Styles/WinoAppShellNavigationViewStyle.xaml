@@ -413,7 +413,12 @@
                                                 VerticalContentAlignment="Stretch"
                                                 IsTabStop="False" />
 
-                                            <winoControls:AppModeSwitcherControl x:Name="FooterAppModeSwitcher" Grid.Row="3" />
+                                            <Border
+                                                Grid.Row="3"
+                                                BorderBrush="#33FFFFFF"
+                                                BorderThickness="0,1,0,0">
+                                                <winoControls:AppModeSwitcherControl x:Name="FooterAppModeSwitcher" />
+                                            </Border>
 
                                             <!--  FooterItems - Disabled  -->
                                             <controls:ItemsRepeaterScrollHost Grid.Row="3" Visibility="Collapsed">

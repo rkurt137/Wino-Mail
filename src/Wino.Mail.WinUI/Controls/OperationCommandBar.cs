@@ -67,6 +67,16 @@ public sealed partial class OperationCommandBar : CommandBar, IRecipient<Languag
     [GeneratedDependencyProperty]
     public partial bool? ShowActionLabels { get; set; }
 
+    /// <summary>
+    /// Windows 10 Mail's reading toolbar: Reply, Reply all and Forward on the left, the other actions
+    /// pushed to the right by a spacer that takes the free width.
+    /// </summary>
+    [GeneratedDependencyProperty]
+    public partial bool IsWin10SpacerEnabled { get; set; }
+
+    private AppBarElementContainer? _win10Spacer;
+    private readonly Dictionary<ICommandBarElement, double> _win10CommandWidths = [];
+
     public event EventHandler<bool>? AIActionsEnabledChanged;
     public event EventHandler? PopOutClicked;
     public event EventHandler<bool>? EditorThemeToggled;
@@ -82,6 +92,33 @@ public sealed partial class OperationCommandBar : CommandBar, IRecipient<Languag
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
         DynamicOverflowItemsChanging += OperationCommandBar_DynamicOverflowItemsChanging;
+        LayoutUpdated += (_, _) => UpdateWin10Spacer();
+    }
+
+    private void UpdateWin10Spacer()
+    {
+        if (_win10Spacer == null || ActualWidth <= 0)
+            return;
+
+        // Widths are remembered while a command is on the bar, so one that moves to overflow still counts
+        // and the spacer does not grow back into the room it needs.
+        double used = 0;
+        foreach (var command in PrimaryCommands)
+        {
+            if (ReferenceEquals(command, _win10Spacer) || command is not FrameworkElement element || element.Visibility != Visibility.Visible)
+                continue;
+
+            if (!command.IsInOverflow && element.ActualWidth > 0)
+                _win10CommandWidths[command] = element.ActualWidth;
+
+            used += _win10CommandWidths.TryGetValue(command, out var width) ? width : 100;
+        }
+
+        var moreButtonWidth = GetTemplateChild("MoreButton") is FrameworkElement { Visibility: Visibility.Visible } more ? Math.Max(more.ActualWidth, 48) : 0;
+        var target = Math.Max(0, Math.Floor(ActualWidth - Padding.Left - Padding.Right - used - moreButtonWidth - 2));
+
+        if (Math.Abs(_win10Spacer.Width - target) > 1)
+            _win10Spacer.Width = target;
     }
 
     partial void OnMenuItemsPropertyChanged(DependencyPropertyChangedEventArgs e)
@@ -112,6 +149,11 @@ public sealed partial class OperationCommandBar : CommandBar, IRecipient<Languag
     partial void OnIsEditorThemeToggleVisibleChanged(bool newValue)
     {
         QueueCommandRefresh();
+    }
+
+    partial void OnIsWin10SpacerEnabledChanged(bool newValue)
+    {
+        InvalidateCommands();
     }
 
     partial void OnIsPopOutButtonVisibleChanged(bool newValue)
@@ -251,6 +293,13 @@ public sealed partial class OperationCommandBar : CommandBar, IRecipient<Languag
             else
             {
                 PrimaryCommands.Add(element);
+
+                if (IsWin10SpacerEnabled && _win10Spacer == null && item is MailOperationMenuItem { Operation: MailOperation.Forward })
+                {
+                    _win10Spacer = new AppBarElementContainer { Width = 0, IsTabStop = false };
+                    AutomationProperties.SetAccessibilityView(_win10Spacer, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+                    PrimaryCommands.Add(_win10Spacer);
+                }
             }
         }
 
@@ -290,6 +339,8 @@ public sealed partial class OperationCommandBar : CommandBar, IRecipient<Languag
 
         PrimaryCommands.Clear();
         SecondaryCommands.Clear();
+        _win10Spacer = null;
+        _win10CommandWidths.Clear();
     }
 
     [DynamicWindowsRuntimeCast(typeof(AppBarButton))]
@@ -366,6 +417,24 @@ public sealed partial class OperationCommandBar : CommandBar, IRecipient<Languag
             }
 
             button.Tag = mailOperationItem;
+
+            var win10Arrow = mailOperationItem.Operation switch
+            {
+                MailOperation.Reply => Win10ToolbarIcons.Reply,
+                MailOperation.ReplyAll => Win10ToolbarIcons.ReplyAll,
+                MailOperation.Forward => Win10ToolbarIcons.Forward,
+                _ => null
+            };
+
+            if (win10Arrow != null)
+            {
+                button.Icon = new PathIcon
+                {
+                    Data = XamlHelpers.GetGeometryFromPathMarkup(win10Arrow),
+                    Width = 16,
+                    Height = 16,
+                };
+            }
 
             if (mailOperationItem.Operation == MailOperation.SaveAs)
             {

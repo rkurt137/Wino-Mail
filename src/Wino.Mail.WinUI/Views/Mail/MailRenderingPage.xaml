@@ -445,12 +445,20 @@
                         <coreControls:WinoFontIcon FontFamily="{ThemeResource WinoIconFontFamily}" Icon="LockClosed" />
                     </Viewbox>
                 </Grid>
+                <Rectangle
+                    Grid.Row="0"
+                    Height="1"
+                    Margin="{StaticResource Win10ReadingToolbarDividerMargin}"
+                    VerticalAlignment="Bottom"
+                    Fill="{ThemeResource Win10DividerBrush}" />
+
                 <coreControls:OperationCommandBar
                     x:Name="RendererCommandBar"
                     Grid.Row="0"
                     Height="{StaticResource Win10ReadingToolbarHeight}"
                     Margin="{StaticResource Win10ReadingToolbarMargin}"
-                    HorizontalAlignment="Left"
+                    Padding="16,0"
+                    HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Stretch"
                     DefaultLabelPosition="Right"
                     EditorThemeToggled="RendererCommandBar_EditorThemeToggled"
@@ -459,6 +467,7 @@
                     IsPopOutButtonVisible="False"
                     IsReaderViewEnabled="{x:Bind IsReaderViewEnabled, Mode=TwoWay}"
                     IsReaderViewToggleVisible="True"
+                    IsWin10SpacerEnabled="True"
                     ItemInvokedCommand="{x:Bind ViewModel.OperationClickedCommand}"
                     MenuItems="{x:Bind ViewModel.MenuItems, Mode=OneWay}"
                     PopOutClicked="RendererCommandBar_PopOutClicked" />
@@ -879,6 +888,10 @@
             Padding="{StaticResource Win10ReadingBodyPadding}"
             Background="{ThemeResource Win10ContentBackgroundBrush}">
             <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="{StaticResource Win10ReadingBodyMaxWidth}" />
+                    <ColumnDefinition Width="0" />
+                </Grid.ColumnDefinitions>
 
                 <editor:WinoMailRenderer
                     x:Name="MailRenderer"
